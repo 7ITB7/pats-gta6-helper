@@ -719,7 +719,7 @@ function callStep(d){if(!callC)return;callI=Math.max(0,Math.min(callC.k.length,c
 
 /* Hit list */
 function msChip(t,m){
- const ok=hit(t,m),c=CBY[m[1]],tail=ok?LIPS:'';
+ const ok=hit(t,m),c=CBY[m[1]],tail=ok?STAR:'';
  if(m[0]==='all')return `<button class="ms${ok?' ok':''}" data-all="${t.id}" data-f="all-${t.id}" aria-pressed="${ok}">All done → ${esc(c.n)}${tail}</button>`;
  if(m[0]==='done')return `<span class="ms${ok?' ok':''}">${esc(c.n)}${tail}</span>`;
  return `<span class="ms${ok?' ok':''}">${m[0]} → ${esc(c.n)}${tail}</span>`;
@@ -731,7 +731,7 @@ function taskRow(t){
   return `<div class="tr"><div class="tl"><b>${esc(t.t)}</b><span class="cnt">${v} / ${goal}</span><div class="pb"><i style="width:${Math.min(100,v/goal*100).toFixed(1)}%"></i></div>${ms}</div><div class="ctr"><button class="sq" data-inc="${t.id}" data-d="-1" data-f="dec-${t.id}" aria-label="One less: ${esc(t.t)}">−</button><input type="number" inputmode="numeric" min="0" max="9999" value="${v}" data-n="${t.id}" data-f="n-${t.id}" aria-label="${esc(t.t)}"><button class="sq" data-inc="${t.id}" data-d="1" data-f="inc-${t.id}" aria-label="One more: ${esc(t.t)}">+</button></div></div>`;
  }
  const ok=!!S.flag[t.id];
- return `<div class="tr"><div class="tl"><b>${esc(t.t)}</b>${ms}</div><button class="chk${ok?' on':''}" data-flag="${t.id}" data-f="flag-${t.id}" aria-pressed="${ok}" aria-label="Done: ${esc(t.t)}">${LIPS}</button></div>`;
+ return `<div class="tr"><div class="tl"><b>${esc(t.t)}</b>${ms}</div><button class="chk${ok?' on':''}" data-flag="${t.id}" data-f="flag-${t.id}" aria-pressed="${ok}" aria-label="Done: ${esc(t.t)}">${STAR}</button></div>`;
 }
 function renderHit(){
  const n=nUnl();
