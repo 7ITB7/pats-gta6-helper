@@ -4,18 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pat's GTA6 Helper</title>
-<meta name="claude:search" content="A phone-friendly companion app for GTA 6. Load your own map screenshot to zoom, pan and drop color-coded pins; track challenge counters that unlock cheats; browse all 61 cheat codes as big D-pad arrows; and check a glitch and fix guide. Lipstick red and black-cherry styling with kiss-mark stamps and cheeky, swear-heavy jokes that can be switched off. Similar to a fan wiki, interactive game map or checklist app.">
+<meta name="claude:search" content="A phone-friendly companion app for GTA 6. Load your own map screenshot to zoom, pan and drop color-coded pins; track challenge counters that unlock cheats; browse all 61 cheat codes as big D-pad arrows; and check a glitch and fix guide. Leonida night styling, ocean teal and sunset orange with wanted-star stamps, plus cheeky, swear-heavy jokes that can be switched off. Includes a Lucia wardrobe section of outfit glitches and secret outfits. Similar to a fan wiki, interactive game map or checklist app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,700;1,6..96,800&family=Manrope:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@500;600;700;800&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#14060b;--p1:#200a12;--p2:#2d1019;--line:#47212d;--ink:#fbeaee;--mut:#cfa1ae;--red:#e3203d;--red2:#ff4a66;--blush:#ffc8d2;--gold:#f2c14e}
+:root{color-scheme:dark;--bg:#06131c;--p1:#0b1f2b;--p2:#11293a;--line:#1f3f52;--ink:#eaf6f8;--mut:#93b7c3;--red:#d9480f;--red2:#ff8c42;--blush:#5eead4;--gold:#f2c14e}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;padding-bottom:88px}
 h1,h2,h3,h4{margin:0;line-height:1.1}
-h1,h2{font-family:"Bodoni Moda",Didot,"Times New Roman",serif;font-style:italic;font-weight:800;line-height:1.05}
+h1,h2{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1.02;text-transform:uppercase;letter-spacing:.01em}
+.fanmsg h3,.fanh,.ecard h3,.big b,.tgh h3,.cgh h3,.mine h3,.ph h3{text-transform:uppercase;letter-spacing:.015em}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}button:disabled{cursor:default;opacity:.6}
 :focus-visible{outline:3px solid var(--blush);outline-offset:2px}
@@ -26,7 +27,7 @@ a{color:var(--blush)}
 .ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
 .chip{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mut);display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:800}
-.chip.on{background:var(--blush);border-color:var(--blush);color:#2a0a13}
+.chip.on{background:var(--blush);border-color:var(--blush);color:#062026}
 .dotc{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
 input[type=search],input[type=text],input[type=number],textarea,select{font-size:16px;background:var(--p1);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
 .vhide{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
@@ -36,7 +37,7 @@ input[type=search],input[type=text],input[type=number],textarea,select{font-size
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-<symbol id="lips" viewBox="0 0 100 64"><path d="M3 30C14 18 24 9 34 8C41 7 46 10 50 15C54 10 59 7 66 8C76 9 86 18 97 30C80 32 64 33.5 50 31.5C36 33.5 20 32 3 30Z"/><path d="M3 32C20 35 36 36.5 50 34.5C64 36.5 80 35 97 32C88 48 70 60 50 60C30 60 12 48 3 32Z"/></symbol>
+<symbol id="star" viewBox="0 0 100 64"><path d="M50.0 2.0 L57.3 22.9 L79.5 23.4 L61.9 36.9 L68.2 58.1 L50.0 45.5 L31.8 58.1 L38.1 36.9 L20.5 23.4 L42.7 22.9Z"/></symbol>
 <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></symbol>
 <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
 <symbol id="i-dpad" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></symbol>
@@ -49,10 +50,10 @@ input[type=search],input[type=text],input[type=number],textarea,select{font-size
 </svg>
 
 <style>
-header{position:relative;isolation:isolate;overflow:hidden;background:var(--red);color:#fff}
+header{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(160deg,#0b3442 0%,#0f5566 42%,#b8430f 82%,#d9480f 100%);color:#fff}
 header .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;min-height:160px;padding-top:22px;padding-bottom:20px}
 header h1{font-size:clamp(36px,9vw,56px);color:#fff;text-shadow:0 2px 14px #0005}
-.quip{margin:8px 0 0;max-width:36ch;font-weight:700;font-size:15px;color:var(--blush);text-shadow:0 1px 8px #0006}
+.quip{margin:8px 0 0;max-width:36ch;font-weight:700;font-size:15px;color:#e9fffb;text-shadow:0 1px 8px #0006}
 .hstat{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:5px 12px;border-radius:99px;background:#0000002e;font-size:14px;font-weight:800}
 .hstat svg{width:22px;height:14px;fill:#fff}
 .gear{width:48px;height:48px;flex:none;align-self:flex-start;display:grid;place-items:center;padding:0;border-radius:50%;border:1px solid #ffffff66;background:#00000024;color:#fff}
@@ -61,18 +62,18 @@ header h1{font-size:clamp(36px,9vw,56px);color:#fff;text-shadow:0 2px 14px #0005
 .wm.b{right:min(31vw,250px);top:12px;width:min(16vw,96px);transform:rotate(12deg);opacity:.22}
 .cover{position:absolute;inset:0 0 0 30%;z-index:-1;display:none;background:center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 55%);mask-image:linear-gradient(90deg,transparent,#000 55%)}
 .hascover .cover{display:block}.hascover .wm{display:none}
-.nosave{display:none;margin:0;padding:8px 16px;background:var(--gold);color:#2a0a13;font-weight:800;font-size:14px;text-align:center}
+.nosave{display:none;margin:0;padding:8px 16px;background:var(--gold);color:#062026;font-weight:800;font-size:14px;text-align:center}
 .nosave.show{display:block}
 </style>
 <header>
  <div class="cover" id="cover"></div>
- <svg class="wm a" viewBox="0 0 100 64" aria-hidden="true"><use href="#lips"/></svg>
- <svg class="wm b" viewBox="0 0 100 64" aria-hidden="true"><use href="#lips"/></svg>
+ <svg class="wm a" viewBox="0 0 100 64" aria-hidden="true"><use href="#star"/></svg>
+ <svg class="wm b" viewBox="0 0 100 64" aria-hidden="true"><use href="#star"/></svg>
  <div class="wrap">
   <div>
    <h1>Pat's GTA6 Helper</h1>
    <p class="quip" id="quip">Built for one absolute menace.</p>
-   <div class="hstat"><svg viewBox="0 0 100 64" aria-hidden="true"><use href="#lips"/></svg><span id="hstat">0 of 61 cheats unlocked</span></div>
+   <div class="hstat"><svg viewBox="0 0 100 64" aria-hidden="true"><use href="#star"/></svg><span id="hstat">0 of 61 cheats unlocked</span></div>
   </div>
   <button class="gear" id="gearBtn" aria-label="Settings"><svg class="ico"><use href="#i-sliders"/></svg></button>
  </div>
@@ -89,16 +90,16 @@ header h1{font-size:clamp(36px,9vw,56px);color:#fff;text-shadow:0 2px 14px #0005
 .grow{flex:1}
 .sq{width:44px;height:44px;padding:0;border-radius:12px;border:1px solid var(--line);background:var(--p2);display:grid;place-items:center;font-size:22px;font-weight:800;line-height:1}
 .zm{display:flex;gap:6px}
-.vp{position:relative;height:clamp(340px,62vh,760px);border-radius:22px;overflow:hidden;border:1px solid var(--line);background-color:var(--p1);background-image:linear-gradient(#47212d55 1px,transparent 1px),linear-gradient(90deg,#47212d55 1px,transparent 1px);background-size:44px 44px;touch-action:none;-webkit-user-select:none;user-select:none}
+.vp{position:relative;height:clamp(340px,62vh,760px);border-radius:22px;overflow:hidden;border:1px solid var(--line);background-color:var(--p1);background-image:linear-gradient(#1f3f5255 1px,transparent 1px),linear-gradient(90deg,#1f3f5255 1px,transparent 1px);background-size:44px 44px;touch-action:none;-webkit-user-select:none;user-select:none}
 .vp.adding{box-shadow:inset 0 0 0 3px var(--red2);cursor:crosshair}
 .stage{position:absolute;left:0;top:0;transform-origin:0 0;display:none;will-change:transform}
 .vp.has .stage{display:block}
 .stage img{display:block;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
 #pins{position:absolute;inset:0}
 .pin{position:absolute;width:40px;height:40px;transform-origin:50% 100%;transform:translate(-50%,-100%) scale(var(--inv,1));cursor:pointer}
-.pin i{position:absolute;left:6px;top:6px;width:28px;height:28px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--c);border:2px solid #14060b;box-shadow:0 3px 8px #000a}
-.pin b{position:absolute;left:6px;top:6px;width:28px;height:28px;display:grid;place-items:center;font-weight:800;font-size:13px;color:#14060b}
-.pin em{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:3px;display:none;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-style:normal;font-weight:800;font-size:12px;background:#14060be6;color:#fff;padding:3px 8px;border-radius:7px}
+.pin i{position:absolute;left:6px;top:6px;width:28px;height:28px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--c);border:2px solid #06131c;box-shadow:0 3px 8px #000a}
+.pin b{position:absolute;left:6px;top:6px;width:28px;height:28px;display:grid;place-items:center;font-weight:800;font-size:13px;color:#06131c}
+.pin em{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:3px;display:none;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-style:normal;font-weight:800;font-size:12px;background:#06131ce6;color:#fff;padding:3px 8px;border-radius:7px}
 .labels .pin em{display:block}
 .pin.done{opacity:.55}
 .pin.sel i{box-shadow:0 0 0 4px var(--blush),0 3px 8px #000a}
@@ -107,7 +108,7 @@ header h1{font-size:clamp(36px,9vw,56px);color:#fff;text-shadow:0 2px 14px #0005
 .vp.has .empty{display:none}
 .ecard{width:min(460px,100%);display:grid;gap:10px;padding:18px;border-radius:20px;background:var(--p1);border:1px solid var(--line);box-shadow:0 18px 40px #0009}
 .ecard .bigpin{width:56px;height:70px}
-.ecard h3{font:800 italic 26px/1.1 "Bodoni Moda",serif}
+.ecard h3{font:400 26px/1.1 Anton,Impact,sans-serif}
 .ecard ol{margin:0;padding-left:20px;color:var(--mut);font-size:15px;display:grid;gap:4px}
 .hint{position:absolute;left:50%;top:12px;transform:translateX(-50%);padding:8px 14px;border-radius:99px;background:var(--red);color:#fff;font-weight:800;font-size:14px;white-space:nowrap;box-shadow:0 6px 16px #0008;pointer-events:none}
 .plist{margin-top:14px;display:grid;gap:10px}
@@ -124,7 +125,7 @@ header h1{font-size:clamp(36px,9vw,56px);color:#fff;text-shadow:0 2px 14px #0005
 .fanframe{border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--p1)}
 .fanframe iframe{display:block;width:100%;height:clamp(440px,72vh,840px);border:0}
 .fanmsg{display:grid;gap:8px;padding:18px}
-.fanmsg h3,.fanh{font:800 italic clamp(22px,5vw,28px)/1.1 "Bodoni Moda",serif}
+.fanmsg h3,.fanh{font:400 clamp(22px,5vw,28px)/1.1 Anton,Impact,sans-serif}
 .cred{margin:0;color:var(--mut);font-size:13px}
 .links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
 .lk{display:grid;gap:4px;align-content:start;padding:14px;border-radius:18px;background:var(--p1);border:1px solid var(--line);color:var(--ink);text-decoration:none}
@@ -160,7 +161,7 @@ header h1{font-size:clamp(36px,9vw,56px);color:#fff;text-shadow:0 2px 14px #0005
   <div class="vp" id="vp" tabindex="0" aria-label="Map. Drag to move, pinch or scroll to zoom, arrow keys to pan.">
    <div class="stage" id="stage"><img id="mapImg" alt="Your map screenshot"><div id="pins"></div></div>
    <div class="empty"><div class="ecard">
-    <svg class="bigpin" viewBox="0 0 80 100" aria-hidden="true"><path d="M40 4C21 4 6 19 6 38c0 25 34 58 34 58s34-33 34-58C74 19 59 4 40 4z" fill="#e3203d"/><svg x="15" y="22" width="50" height="32" viewBox="0 0 100 64" fill="#fff"><use href="#lips"/></svg></svg>
+    <svg class="bigpin" viewBox="0 0 80 100" aria-hidden="true"><path d="M40 4C21 4 6 19 6 38c0 25 34 58 34 58s34-33 34-58C74 19 59 4 40 4z" fill="#d9480f"/><svg x="15" y="22" width="50" height="32" viewBox="0 0 100 64" fill="#fff"><use href="#star"/></svg></svg>
     <h3 data-c="emptyH">No map? Then what the hell are we doing here?</h3>
     <ol><li>In the game, open the map and zoom all the way out.</li><li>Grab a screenshot: Create button on PS5, Share button on Xbox.</li><li>Get it onto this phone with the PlayStation App or Xbox app, then tap Load map.</li></ol>
     <label class="btn hot" for="mapFile">Load map</label>
@@ -176,7 +177,7 @@ header h1{font-size:clamp(36px,9vw,56px);color:#fff;text-shadow:0 2px 14px #0005
 <style>
 .hero2{display:grid;gap:14px;padding:18px;border-radius:24px;background:var(--p1);border:1px solid var(--line)}
 .big{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
-.big b{font:800 italic clamp(56px,13vw,88px)/.95 "Bodoni Moda",serif;color:var(--red2)}
+.big b{font:400 clamp(56px,13vw,88px)/.95 Anton,Impact,sans-serif;color:var(--red2)}
 .big span{color:var(--mut);font-weight:800}
 .bar{height:12px;border-radius:99px;background:var(--p2);overflow:hidden}
 .bar i{display:block;height:100%;width:0;border-radius:99px;background:var(--red);transition:width .4s}
@@ -191,9 +192,9 @@ header h1{font-size:clamp(36px,9vw,56px);color:#fff;text-shadow:0 2px 14px #0005
 .note{margin:12px 2px 0;color:var(--mut);font-size:15px}
 .tg{margin-top:24px}
 .tgh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
-.tgh h3{font:800 italic clamp(24px,5vw,30px)/1.1 "Bodoni Moda",serif}
+.tgh h3{font:400 clamp(24px,5vw,30px)/1.1 Anton,Impact,sans-serif}
 .tgh span{flex:none;color:var(--mut);font-weight:800;font-size:14px}
-.tr{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #47212d80}
+.tr{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #1f3f5280}
 .tr .tl{flex:1}
 .tr .tl>b{font-weight:800}
 .cnt{margin-left:6px;white-space:nowrap;color:var(--mut);font-weight:800;font-size:13px}
@@ -214,7 +215,7 @@ button.ms{min-height:40px}
   <div class="hero2">
    <div class="big"><b id="unlN">0</b><span>of 61 cheats unlocked</span></div>
    <div class="bar"><i id="unlBar"></i></div>
-   <button class="story" id="storyBtn" aria-pressed="false" data-f="story"><span class="chk" aria-hidden="true"><svg viewBox="0 0 100 64"><use href="#lips"/></svg></span><span><b data-c="storyB">I beat the damn story</b><small>Opens Progress → Cheats and unlocks $250,000, Unlimited Focus, Attack Force and Cycle Weather.</small></span></button>
+   <button class="story" id="storyBtn" aria-pressed="false" data-f="story"><span class="chk" aria-hidden="true"><svg viewBox="0 0 100 64"><use href="#star"/></svg></span><span><b data-c="storyB">I beat the damn story</b><small>Opens Progress → Cheats and unlocks $250,000, Unlimited Focus, Attack Force and Cycle Weather.</small></span></button>
   </div>
   <p class="note" data-c="hitNote">Stuff you did during the story already counts, so you’re not starting from zero. Probably.</p>
   <div id="taskList"></div>
@@ -225,11 +226,11 @@ button.ms{min-height:40px}
 .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .step{display:grid;gap:8px;align-content:start;padding:12px;border-radius:16px;background:var(--p1);border:1px solid var(--line);color:var(--mut);font-size:14px;font-weight:700}
 kbd{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 6px;border-radius:9px;background:var(--p2);border:1px solid var(--line);border-bottom-width:3px;color:var(--ink);font:800 18px/1 Manrope,system-ui,sans-serif}
-.step kbd{justify-self:start;background:var(--red);border-color:#9e1229;color:#fff;font-size:16px}
+.step kbd{justify-self:start;background:var(--red);border-color:#9a3412;color:#fff;font-size:16px}
 .rules{display:grid;gap:4px;margin:12px 0 14px;padding-left:20px;color:var(--mut);font-size:15px}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
 .cgh{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-top:12px}
-.cgh h3{font:800 italic clamp(24px,5vw,30px)/1.1 "Bodoni Moda",serif}
+.cgh h3{font:400 clamp(24px,5vw,30px)/1.1 Anton,Impact,sans-serif}
 .cgh p{margin:0;color:var(--mut);font-size:14px;font-weight:700}
 .cc{position:relative;display:grid;gap:8px;align-content:start;padding:14px;border-radius:18px;background:var(--p1);border:1px solid var(--line);overflow:hidden}
 .cc.un{border-color:var(--red)}
@@ -278,12 +279,12 @@ kbd{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 
 .gc h4{font-size:17px;font-weight:800}
 .gc p{margin:0;color:var(--mut);font-size:15px}
 .pill{justify-self:start;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:800}
-.pill.ok{background:var(--blush);color:#2a0a13}
-.pill.mid{background:var(--gold);color:#2a0a13}
+.pill.ok{background:var(--blush);color:#062026}
+.pill.mid{background:var(--gold);color:#062026}
 .pill.dead{border:1px solid var(--line);color:var(--mut);text-decoration:line-through}
 .pill.info{background:var(--p2);color:var(--ink)}
 .mine{display:grid;gap:10px;margin-top:26px}
-.mine h3{font:800 italic clamp(24px,5vw,30px)/1.1 "Bodoni Moda",serif}
+.mine h3{font:400 clamp(24px,5vw,30px)/1.1 Anton,Impact,sans-serif}
 .gform{display:grid;gap:8px;padding:14px;border-radius:18px;background:var(--p1);border:1px solid var(--line)}
 .grow2{display:flex;flex-wrap:wrap;gap:8px}
 .grow2 select{flex:1;min-width:150px}
@@ -303,13 +304,13 @@ kbd{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 
    </form>
    <div class="ggrid" id="myList"></div>
   </div>
-  <p class="src">Most entries are paraphrased from <a href="https://meowdb.com/gta6/glitches" rel="noopener">MeowDB’s glitch tracker</a>, which has the full, live list.</p>
+  <p class="src">Most entries are paraphrased from <a href="https://meowdb.com/gta6/glitches" rel="noopener">MeowDB’s glitch tracker</a>, which has the full, live list. Lucia’s closet draws on <a href="https://gamerant.com/gta-6-bottomless-lucia-outfit-glitch-update-1003001/" rel="noopener">Game Rant</a>, <a href="https://libertycity.net/guides/gta-6/10955-gta-6-lucia-clothing-glitches-every-topless-and-bottomless-method-by-game-version-and-what-still-works.html" rel="noopener">LibertyCity</a>, <a href="https://leonidahub.org/en/news/gta-6-lucia-outfit-glitch-the-denim-jacket-and-body-armor-trick-step-by-step" rel="noopener">Leonida Hub</a>, <a href="https://gameriv.com/gta-6-how-to-get-lucia-bunny-pajamas/" rel="noopener">GameRiv</a> and <a href="https://insider-gaming.com/where-to-find-lucias-original-leak-outfit-in-gta-6/" rel="noopener">Insider Gaming</a>, checked December 20, 2026.</p>
  </div>
 </section>
 </main>
 
 <style>
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px 8px 8px;background:#1a0810f2;border-top:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px 8px 8px;background:#081923f2;border-top:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .tabs button{min-height:56px;display:grid;justify-items:center;align-content:center;gap:3px;border:0;border-radius:14px;background:transparent;color:var(--mut);font-size:12px;font-weight:800}
 .tabs button[aria-current=page]{background:var(--red);color:#fff}
 @media(min-width:900px){.tabs{left:50%;right:auto;bottom:14px;width:560px;transform:translateX(-50%);border:1px solid var(--line);border-radius:20px}}
@@ -322,11 +323,11 @@ kbd{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 
 </nav>
 
 <style>
-.ov{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:#0a0306e0}
+.ov{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:#02080ce0}
 .panel{width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;display:grid;gap:12px;padding:18px;border-radius:24px;background:var(--p1);border:1px solid var(--line);box-shadow:0 24px 60px #000c}
 .panel.wide{width:min(760px,100%)}
 .ph{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.ph h3{font:800 italic clamp(26px,6vw,34px)/1.1 "Bodoni Moda",serif}
+.ph h3{font:400 clamp(26px,6vw,34px)/1.1 Anton,Impact,sans-serif}
 .ph p{margin:6px 0 0;color:var(--mut);font-size:15px;font-weight:600}
 .x{width:44px;height:44px;flex:none;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--p2);font-size:24px;line-height:1}
 .panel label{display:grid;gap:6px;color:var(--mut);font-size:14px;font-weight:800}
@@ -341,10 +342,10 @@ kbd{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 
 .bigcode{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:6px;cursor:pointer;border-radius:16px}
 .bigcode kbd{min-width:clamp(54px,15vw,86px);height:clamp(54px,15vw,86px);border-radius:16px;font-size:clamp(28px,8vw,46px);transition:transform .15s,background-color .15s,opacity .15s}
 .bigcode kbd.done{opacity:.28}
-.bigcode kbd.now{background:var(--red);border-color:#9e1229;color:#fff;transform:scale(1.08)}
+.bigcode kbd.now{background:var(--red);border-color:#9a3412;color:#fff;transform:scale(1.08)}
 .clpos{min-height:1.6em;margin:0;text-align:center;color:var(--blush);font-weight:800}
 @media(max-width:600px){.ov{place-items:end center;padding:0}.panel{width:100%;max-height:92vh;border-radius:24px 24px 0 0}}
-.toast{pointer-events:none;position:fixed;left:16px;right:16px;top:14px;z-index:60;width:fit-content;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:99px;background:var(--blush);color:#2a0a13;font-weight:800;box-shadow:0 12px 30px #000a}
+.toast{pointer-events:none;position:fixed;left:16px;right:16px;top:14px;z-index:60;width:fit-content;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:99px;background:var(--blush);color:#062026;font-weight:800;box-shadow:0 12px 30px #000a}
 .toast svg{width:26px;height:17px;fill:var(--red);flex:none}
 </style>
 <div class="ov" id="pinOv" hidden>
@@ -394,7 +395,7 @@ kbd{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const AR={U:'↑',D:'↓',L:'←',R:'→'},AW={U:'up',D:'down',L:'left',R:'right'};
-const LIPS='<svg viewBox="0 0 100 64" aria-hidden="true"><use href="#lips"/></svg>';
+const STAR='<svg viewBox="0 0 100 64" aria-hidden="true"><use href="#star"/></svg>';
 const rm=matchMedia('(prefers-reduced-motion: reduce)');
 
 /* Copy: [swearing on, swearing off] */
@@ -423,6 +424,7 @@ const T={
  g_cash:['Money moves','Money moves'],
  g_sets:['Challenge grind','Challenge grind'],
  gc_myth:['Not glitches, you donut','Not actually glitches'],
+ gc_lucia:['Lucia’s closet','Lucia’s closet'],
  pinSaved:['Pinned. Look at you, cartographer.','Pinned.'],
  mapLoaded:['Map loaded. Now go do some crimes.','Map loaded.'],
  bkCopied:['Backup copied. Don’t lose it, dumbass.','Backup copied. Keep it somewhere safe.'],
@@ -572,9 +574,19 @@ const TASKS=TK.map(([id,g,t,c,m])=>({id,g,t,c:!!c,m}));
 const TGN=[['hunt','g_hunt'],['speed','g_speed'],['chill','g_chill'],['fire','g_fire'],['heat','g_heat'],['duo','g_duo'],['cash','g_cash'],['sets','g_sets']];
 
 /* Glitches: group, status, name, how */
-const GC=[['money','Money'],['trick','Tricks'],['funny','Funny bugs'],['fix','Stuck? Try this'],['myth','gc_myth']];
-const STS={works:['Works','ok'],mixed:['Hit or miss','mid'],patched:['Patched','dead'],claim:['One report','mid'],bug:['Seen in game','info'],fix:['Fix found','ok'],nofix:['No fix yet','dead'],myth:['Busted','info']};
+const GC=[['lucia','gc_lucia'],['money','Money'],['trick','Tricks'],['funny','Funny bugs'],['fix','Stuck? Try this'],['myth','gc_myth']];
+const STS={works:['Works','ok'],mixed:['Hit or miss','mid'],patched:['Patched','dead'],claim:['One report','mid'],bug:['Seen in game','info'],fix:['Fix found','ok'],nofix:['No fix yet','dead'],myth:['Busted','info'],outfit:['Secret outfit','ok'],note:['Good to know','info']};
 const GLITCHES=[
+['lucia','works','Bottomless: track jacket swap',"Works after the Dec 8 patch (1.003.001). Buy the Light Zipped Track Jacket at Alpha Sports on Ocean Beach, then the Open Denim Cutoff Shorts, Cross Strap Plunge Swimsuit and Hoop Bandeau top at De’Luge Swimwear. Use De’Luge’s changing room, not a home wardrobe. Put on the shorts, swimsuit and top, then the jacket zipped up (Wear Style 2/2). Switch it to Wear Style 1/2 and put it on again: the jacket opens and the shorts are gone. Can take a few tries."],
+['lucia','claim','Topless: four-layer wardrobe stack',"Listed as working after the Dec 8 patch, by one guide that hadn’t tested it. At an apartment wardrobe, put on in this order: Mesh Long Sleeve Top (Suburban), T-Shirt Dress (The Wonder Whale), Turtleneck Bodysuit (Ferruccio Tucci), Denim Jacket (Bargain World). Leave, Rest in the bed, and Lucia wakes without the top layers. The see-through mesh top stays on."],
+['lucia','patched','Topless: denim jacket and body armor',"Loading a closed denim jacket outfit from the trunk over body armor, then breaking the armor, left her top layer missing. Rockstar’s Nov 30 update (1.003) killed it."],
+['lucia','patched','Bottomless: cutoffs and swimsuit swap',"Switching from an outfit with the Open Denim Cutoff Shorts to a one-piece swimsuit, then adding the Distressed Trucker Jacket and a sports bra, dropped the bottoms. It made it through the first patch and died on Dec 8 (1.003.001)."],
+['lucia','note','Why her clothes come back',"These outfit glitches are visual only and can’t be saved as an outfit. Dying, getting arrested, fast travel, loading a save or changing outfits puts the clothes back."],
+['lucia','note','Don’t mash the outfit menu',"Tapping fast through the outfits menu can scramble your saved outfits. Make a manual save before you start swapping layers."],
+['lucia','outfit','Bunny pajamas (missable)',"Play Retest Freddie’s Defenses as Lucia once Freddie texts the challenge, and save first. In the bunker, call Jason when the hurricane warning comes on, then pick Stay. The Cream Bunny Print Pajama top and shorts land in her wardrobe. Play it as Jason or leave the bunker and they’re gone for good."],
+['lucia','outfit','Her original leak outfit',"At Hamlet Thrift, the cheap store in the first town after Key Lento: blue camo pants up near the ceiling on the right side, and a pink crop top on the rack next to them."],
+['lucia','nofix','Trunk outfits don’t show up',"From Chapter 2, outfits saved to the car trunk can be missing there even though the wardrobe says they saved. Change outfits at a safehouse instead."],
+['lucia','myth','Outfit cheat codes',"There aren’t any. None of the 61 cheats changes clothes, so everything in Lucia’s closet comes from glitches, stores or unlocks."],
 ['money','works','Apollo Aggregates loot loop','Grab the loot at Apollo Aggregates and stash the bags in your car. Save to a slot, load that same slot, and the loot’s back. Sell it at Brian’s Lockup or Donnie’s trailer. Roughly $4k–$11k a lap, last seen working Nov 21.'],
 ['money','patched','Crouch bag drop','Dropping a stash bag and grabbing it again while crouched used to double what was inside. Players say it died around Dec 8.'],
 ['money','mixed','Store robbery reset','Rob the stores near Jason’s place, then restart and quit a mission that opens with a cutscene. The stores are supposed to reopen. Works for some people, not others.'],
@@ -602,7 +614,7 @@ const GLITCHES=[
 ].map(([c,s,t,h])=>({c,s,t,h}));
 
 /* Map pin types */
-const PC=[['mis','Mission','#ff4a66','M'],['col','Collectible','#f2c14e','C'],['ride','Ride','#3fd0bc','R'],['act','Activity','#ff8fc0','A'],['shop','Shop','#8fb6ff','S'],['cash','Money','#c6f06a','$'],['sec','Secret','#b892ff','?']].map(([k,n,col,l])=>({k,n,col,l}));
+const PC=[['mis','Mission','#ff8c42','M'],['col','Collectible','#f2c14e','C'],['ride','Ride','#3fd0bc','R'],['act','Activity','#ff8fc0','A'],['shop','Shop','#8fb6ff','S'],['cash','Money','#c6f06a','$'],['sec','Secret','#b892ff','?']].map(([k,n,col,l])=>({k,n,col,l}));
 const PCB=Object.fromEntries(PC.map(c=>[c.k,c]));
 const TABS=['map','hit-list','cheats','glitches'];
 
@@ -636,7 +648,7 @@ const unl=id=>!!(S.man[id]||D[id]);
 const nUnl=()=>CHEATS.reduce((a,c)=>a+(unl(c.id)?1:0),0);
 
 let tT;
-function toast(msg,kiss){const t=$('toast');t.innerHTML=(kiss?LIPS:'')+'<span></span>';t.lastChild.textContent=msg;t.hidden=false;clearTimeout(tT);tT=setTimeout(()=>{t.hidden=true},2800)}
+function toast(msg,star){const t=$('toast');t.innerHTML=(star?STAR:'')+'<span></span>';t.lastChild.textContent=msg;t.hidden=false;clearTimeout(tT);tT=setTimeout(()=>{t.hidden=true},2800)}
 function commit(fn){
  const before=new Set(CHEATS.filter(c=>unl(c.id)).map(c=>c.id));
  fn(); D=derive();
@@ -672,7 +684,7 @@ function card(c){
 ${c.alt?`<p class="alt">Not working? One site lists <span class="code" role="img" aria-label="${spoken(c.alt)}">${keys(c.alt,0)}</span></p>`:''}
 <p class="cu"><b>Unlock:</b> ${esc(c.u)}</p>
 <div class="ca"><button class="btn" data-act="big" data-f="big-${c.id}">Big arrows</button><button class="btn${u?' on':''}" data-act="unl" data-f="unl-${c.id}" aria-pressed="${u}"${d?' disabled title="Unlocked from your hit list"':''}>${u?'Unlocked':'Mark unlocked'}</button></div>
-${u?'<svg class="stamp" viewBox="0 0 100 64" aria-hidden="true"><use href="#lips"/></svg>':''}
+${u?'<svg class="stamp" viewBox="0 0 100 64" aria-hidden="true"><use href="#star"/></svg>':''}
 </article>`;
 }
 function renderCheats(){
@@ -828,13 +840,13 @@ function renderPins(){
  const hid=new Set(S.hide);
  $('catChips').innerHTML=PC.map(c=>{const on=!hid.has(c.k);return `<button class="chip${on?' on':''}" data-hc="${c.k}" aria-pressed="${on}"><span class="dotc" style="--c:${c.col}"></span>${c.n}</button>`}).join('')+`<button class="chip${S.hideDone?' on':''}" data-hd="1" aria-pressed="${S.hideDone}">Hide done</button>`;
  const vis=S.pins.filter(p=>!hid.has(p.c)&&!(S.hideDone&&p.d));
- pinsEl.innerHTML=W?vis.map(p=>{const c=PCB[p.c]||PC[0];return `<div class="pin${p.d?' done':''}${p.id===selId?' sel':''}" data-id="${p.id}" style="left:${(p.x*W).toFixed(1)}px;top:${(p.y*H).toFixed(1)}px;--c:${c.col}"><i></i><b>${esc(c.l)}</b><em>${esc(p.t)}</em>${p.d?'<svg class="pk" viewBox="0 0 100 64"><use href="#lips"/></svg>':''}</div>`}).join(''):'';
+ pinsEl.innerHTML=W?vis.map(p=>{const c=PCB[p.c]||PC[0];return `<div class="pin${p.d?' done':''}${p.id===selId?' sel':''}" data-id="${p.id}" style="left:${(p.x*W).toFixed(1)}px;top:${(p.y*H).toFixed(1)}px;--c:${c.col}"><i></i><b>${esc(c.l)}</b><em>${esc(p.t)}</em>${p.d?'<svg class="pk" viewBox="0 0 100 64"><use href="#star"/></svg>':''}</div>`}).join(''):'';
  const done=S.pins.filter(p=>p.d).length;
  pinText=S.pins.length?`${S.pins.length} pin${S.pins.length>1?'s':''} · ${done} done`:tr('noPins');
  updMapSub();
  const q=$('pinQ').value.trim().toLowerCase();
  const rows=S.pins.filter(p=>!q||(p.t+' '+p.n+' '+(PCB[p.c]?.n||'')).toLowerCase().includes(q)).sort((a,b)=>(a.d-b.d)||a.t.localeCompare(b.t));
- $('pinList').innerHTML=rows.length?rows.map(p=>{const c=PCB[p.c]||PC[0];return `<div class="prow"><span class="dotc" style="--c:${c.col}"></span><div class="tl"><b>${esc(p.t)}</b><small>${c.n}${p.n?' · '+esc(p.n):''}</small></div>${p.d?'<svg class="pk" viewBox="0 0 100 64" role="img" aria-label="Done"><use href="#lips"/></svg>':''}<button class="btn" data-show="${p.id}" data-f="show-${p.id}"${W?'':' disabled'}>Show</button><button class="btn" data-edit="${p.id}" data-f="edit-${p.id}">Edit</button></div>`}).join(''):(S.pins.length?'<p class="mut" style="margin:0">No pins match that.</p>':'');
+ $('pinList').innerHTML=rows.length?rows.map(p=>{const c=PCB[p.c]||PC[0];return `<div class="prow"><span class="dotc" style="--c:${c.col}"></span><div class="tl"><b>${esc(p.t)}</b><small>${c.n}${p.n?' · '+esc(p.n):''}</small></div>${p.d?'<svg class="pk" viewBox="0 0 100 64" role="img" aria-label="Done"><use href="#star"/></svg>':''}<button class="btn" data-show="${p.id}" data-f="show-${p.id}"${W?'':' disabled'}>Show</button><button class="btn" data-edit="${p.id}" data-f="edit-${p.id}">Edit</button></div>`}).join(''):(S.pins.length?'<p class="mut" style="margin:0">No pins match that.</p>':'');
  $('loadTxt').textContent=W?'Replace map':'Load map';
 }
 /* Fan map: Gamer Guides offers this embed for other sites. Claude's preview blocks outside frames, GitHub Pages doesn't. */
