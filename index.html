@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pat's GTA6 Helper</title>
+<meta name="claude:search" content="A phone-friendly companion app for GTA 6. Load your own map screenshot to zoom, pan and drop color-coded pins; track challenge counters that unlock cheats; browse all 61 cheat codes as big D-pad arrows; and check a glitch and fix guide. Lipstick red and black-cherry styling with kiss-mark stamps and cheeky, swear-heavy jokes that can be switched off. Similar to a fan wiki, interactive game map or checklist app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,700;1,6..96,800&family=Manrope:wght@500;600;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#14060b;--p1:#200a12;--p2:#2d1019;--line:#47212d;--ink:#fbeaee;--mut:#cfa1ae;--red:#e3203d;--red2:#ff4a66;--blush:#ffc8d2;--gold:#f2c14e}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;padding-bottom:88px}
+h1,h2,h3,h4{margin:0;line-height:1.1}
+h1,h2{font-family:"Bodoni Moda",Didot,"Times New Roman",serif;font-style:italic;font-weight:800;line-height:1.05}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}button:disabled{cursor:default;opacity:.6}
+:focus-visible{outline:3px solid var(--blush);outline-offset:2px}
+a{color:var(--blush)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.btn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--p2);display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:15px;white-space:nowrap;cursor:pointer}
+.btn.hot,.btn.on{background:var(--red);border-color:var(--red);color:#fff}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.chip{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mut);display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:800}
+.chip.on{background:var(--blush);border-color:var(--blush);color:#2a0a13}
+.dotc{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
+input[type=search],input[type=text],input[type=number],textarea,select{font-size:16px;background:var(--p1);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+.vhide{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.mut{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="lips" viewBox="0 0 100 64"><path d="M3 30C14 18 24 9 34 8C41 7 46 10 50 15C54 10 59 7 66 8C76 9 86 18 97 30C80 32 64 33.5 50 31.5C36 33.5 20 32 3 30Z"/><path d="M3 32C20 35 36 36.5 50 34.5C64 36.5 80 35 97 32C88 48 70 60 50 60C30 60 12 48 3 32Z"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+<symbol id="i-dpad" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></symbol>
+<symbol id="i-bug" viewBox="0 0 24 24"><path d="M9 7a3 3 0 0 1 6 0M7.5 10h9v4a4.5 4.5 0 0 1-9 0zM12 10v8.5M3 13h4.5M16.5 13H21M4 7l3.5 3M20 7l-3.5 3M4 20l3.5-3M20 20l-3.5-3"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z"/></symbol>
+<symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6.3-6.5-11.5a6.5 6.5 0 0 1 13 0C18.5 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.2"/></symbol>
+<symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+</svg>
+
+<style>
+header{position:relative;isolation:isolate;overflow:hidden;background:var(--red);color:#fff}
+header .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;min-height:160px;padding-top:22px;padding-bottom:20px}
+header h1{font-size:clamp(36px,9vw,56px);color:#fff;text-shadow:0 2px 14px #0005}
+.quip{margin:8px 0 0;max-width:36ch;font-weight:700;font-size:15px;color:var(--blush);text-shadow:0 1px 8px #0006}
+.hstat{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:5px 12px;border-radius:99px;background:#0000002e;font-size:14px;font-weight:800}
+.hstat svg{width:22px;height:14px;fill:#fff}
+.gear{width:48px;height:48px;flex:none;align-self:flex-start;display:grid;place-items:center;padding:0;border-radius:50%;border:1px solid #ffffff66;background:#00000024;color:#fff}
+.wm{position:absolute;z-index:-1;fill:#fff;pointer-events:none}
+.wm.a{right:-28px;top:50%;width:min(50vw,320px);transform:translateY(-50%) rotate(-14deg);opacity:.15}
+.wm.b{right:min(31vw,250px);top:12px;width:min(16vw,96px);transform:rotate(12deg);opacity:.22}
+.cover{position:absolute;inset:0 0 0 30%;z-index:-1;display:none;background:center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 55%);mask-image:linear-gradient(90deg,transparent,#000 55%)}
+.hascover .cover{display:block}.hascover .wm{display:none}
+.nosave{display:none;margin:0;padding:8px 16px;background:var(--gold);color:#2a0a13;font-weight:800;font-size:14px;text-align:center}
+.nosave.show{display:block}
+</style>
+<header>
+ <div class="cover" id="cover"></div>
+ <svg class="wm a" viewBox="0 0 100 64" aria-hidden="true"><use href="#lips"/></svg>
+ <svg class="wm b" viewBox="0 0 100 64" aria-hidden="true"><use href="#lips"/></svg>
+ <div class="wrap">
+  <div>
+   <h1>Pat's GTA6 Helper</h1>
+   <p class="quip" id="quip">Built for one absolute menace.</p>
+   <div class="hstat"><svg viewBox="0 0 100 64" aria-hidden="true"><use href="#lips"/></svg><span id="hstat">0 of 61 cheats unlocked</span></div>
+  </div>
+  <button class="gear" id="gearBtn" aria-label="Settings"><svg class="ico"><use href="#i-sliders"/></svg></button>
+ </div>
+</header>
+<p class="nosave" id="nosave">This browser won’t save progress. Use Settings → Copy backup before you close it.</p>
+
+<main>
+<style>
+.view{padding:22px 0 28px}
+.vh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 14px;margin-bottom:12px}
+.vh h2{font-size:clamp(32px,7vw,44px)}
+.sub{margin:0;color:var(--mut);font-weight:700;font-size:15px}
+.mtools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+.grow{flex:1}
+.sq{width:44px;height:44px;padding:0;border-radius:12px;border:1px solid var(--line);background:var(--p2);display:grid;place-items:center;font-size:22px;font-weight:800;line-height:1}
+.zm{display:flex;gap:6px}
+.vp{position:relative;height:clamp(340px,62vh,760px);border-radius:22px;overflow:hidden;border:1px solid var(--line);background-color:var(--p1);background-image:linear-gradient(#47212d55 1px,transparent 1px),linear-gradient(90deg,#47212d55 1px,transparent 1px);background-size:44px 44px;touch-action:none;-webkit-user-select:none;user-select:none}
+.vp.adding{box-shadow:inset 0 0 0 3px var(--red2);cursor:crosshair}
+.stage{position:absolute;left:0;top:0;transform-origin:0 0;display:none;will-change:transform}
+.vp.has .stage{display:block}
+.stage img{display:block;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
+#pins{position:absolute;inset:0}
+.pin{position:absolute;width:40px;height:40px;transform-origin:50% 100%;transform:translate(-50%,-100%) scale(var(--inv,1));cursor:pointer}
+.pin i{position:absolute;left:6px;top:6px;width:28px;height:28px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--c);border:2px solid #14060b;box-shadow:0 3px 8px #000a}
+.pin b{position:absolute;left:6px;top:6px;width:28px;height:28px;display:grid;place-items:center;font-weight:800;font-size:13px;color:#14060b}
+.pin em{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:3px;display:none;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-style:normal;font-weight:800;font-size:12px;background:#14060be6;color:#fff;padding:3px 8px;border-radius:7px}
+.labels .pin em{display:block}
+.pin.done{opacity:.55}
+.pin.sel i{box-shadow:0 0 0 4px var(--blush),0 3px 8px #000a}
+.pin .pk{position:absolute;right:-8px;top:-6px;width:24px;fill:var(--red2);transform:rotate(-12deg)}
+.empty{position:absolute;inset:0;display:grid;place-items:center;padding:16px}
+.vp.has .empty{display:none}
+.ecard{width:min(460px,100%);display:grid;gap:10px;padding:18px;border-radius:20px;background:var(--p1);border:1px solid var(--line);box-shadow:0 18px 40px #0009}
+.ecard .bigpin{width:56px;height:70px}
+.ecard h3{font:800 italic 26px/1.1 "Bodoni Moda",serif}
+.ecard ol{margin:0;padding-left:20px;color:var(--mut);font-size:15px;display:grid;gap:4px}
+.hint{position:absolute;left:50%;top:12px;transform:translateX(-50%);padding:8px 14px;border-radius:99px;background:var(--red);color:#fff;font-weight:800;font-size:14px;white-space:nowrap;box-shadow:0 6px 16px #0008;pointer-events:none}
+.plist{margin-top:14px;display:grid;gap:10px}
+.prow{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:var(--p1);border:1px solid var(--line)}
+.prow .tl{flex:1}
+.prow b{display:block}
+.prow small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mut);font-weight:700;font-size:13px}
+.prow .pk{width:26px;fill:var(--red2);flex:none}
+.more{margin:12px 0 0;color:var(--mut);font-size:14px}
+.seg{display:inline-flex;gap:4px;margin-bottom:12px;padding:4px;border-radius:999px;background:var(--p1);border:1px solid var(--line)}
+.seg button{min-height:44px;padding:0 20px;border:0;border-radius:999px;background:transparent;color:var(--mut);font-weight:800;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--red);color:#fff}
+.fan{display:grid;gap:12px}
+.fanframe{border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--p1)}
+.fanframe iframe{display:block;width:100%;height:clamp(440px,72vh,840px);border:0}
+.fanmsg{display:grid;gap:8px;padding:18px}
+.fanmsg h3,.fanh{font:800 italic clamp(22px,5vw,28px)/1.1 "Bodoni Moda",serif}
+.cred{margin:0;color:var(--mut);font-size:13px}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+.lk{display:grid;gap:4px;align-content:start;padding:14px;border-radius:18px;background:var(--p1);border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.lk b{font-size:17px}
+.lk span{color:var(--mut);font-size:14px}
+.lk:hover,.lk:focus-visible{border-color:var(--red)}
+</style>
+<section class="view" data-v="map" hidden>
+ <div class="wrap">
+  <div class="vh"><h2 data-c="mapH">The damn map</h2><p class="sub" id="mapSub">Other nerds already pinned everything. Steal their homework.</p></div>
+  <div class="seg" role="group" aria-label="Which map"><button id="mFan" aria-pressed="true">Fan map</button><button id="mMine" aria-pressed="false">My map</button></div>
+  <div class="fan" id="fanBox">
+   <div class="fanframe" id="fanFrame"></div>
+   <p class="cred">Blank box? <a href="https://www.gamerguides.com/grand-theft-auto-vi/maps/state-of-leonida" target="_blank" rel="noopener">Open the map full screen</a>. Interactive map by Gamer Guides, built from community-found markers. Base map: gtadb.org (CC BY 4.0). Leonida map art by Rockstar Games.</p>
+   <h3 class="fanh">More fan maps</h3>
+   <div class="links">
+    <a class="lk" href="https://www.gtabase.com/grand-theft-auto-6/map" target="_blank" rel="noopener"><b>GTA BASE</b><span>Collectibles, weapon pickups, properties, stores and side activities, with a progress tracker</span></a>
+    <a class="lk" href="https://vice-city.app/" target="_blank" rel="noopener"><b>vice-city.app</b><span>Hidden packages, standout vehicles, weapons, mod shops and helipads</span></a>
+    <a class="lk" href="https://conquestcapped.com/guides/gta-6/interactive-map/" target="_blank" rel="noopener"><b>Conquest Capped</b><span>Unique weapons, safe and door codes, legendary animals, stat boosts and easter eggs</span></a>
+    <a class="lk" href="https://www.gamerguides.com/grand-theft-auto-vi/maps/state-of-leonida" target="_blank" rel="noopener"><b>Gamer Guides, full screen</b><span>Collectible cards, animals, vehicles, stunts and robberies</span></a>
+   </div>
+   <p class="more" data-c="fanTip">Spotted something good? Flip to My map and pin it so it lands on your Hit list.</p>
+  </div>
+  <div id="mineBox" hidden>
+  <div class="mtools">
+   <label class="btn" for="mapFile"><svg class="ico"><use href="#i-img"/></svg><span id="loadTxt">Load map</span></label>
+   <button class="btn" id="addBtn" aria-pressed="false"><svg class="ico"><use href="#i-pin"/></svg>Drop pin</button>
+   <span class="grow"></span>
+   <div class="zm"><button class="sq" id="zOut" aria-label="Zoom out">−</button><button class="sq" id="zIn" aria-label="Zoom in">+</button><button class="sq" id="zFit" aria-label="Fit the whole map"><svg class="ico"><use href="#i-fit"/></svg></button></div>
+  </div>
+  <input type="file" id="mapFile" accept="image/*" class="vhide" tabindex="-1">
+  <div class="chips" id="catChips"></div>
+  <div class="vp" id="vp" tabindex="0" aria-label="Map. Drag to move, pinch or scroll to zoom, arrow keys to pan.">
+   <div class="stage" id="stage"><img id="mapImg" alt="Your map screenshot"><div id="pins"></div></div>
+   <div class="empty"><div class="ecard">
+    <svg class="bigpin" viewBox="0 0 80 100" aria-hidden="true"><path d="M40 4C21 4 6 19 6 38c0 25 34 58 34 58s34-33 34-58C74 19 59 4 40 4z" fill="#e3203d"/><svg x="15" y="22" width="50" height="32" viewBox="0 0 100 64" fill="#fff"><use href="#lips"/></svg></svg>
+    <h3 data-c="emptyH">No map? Then what the hell are we doing here?</h3>
+    <ol><li>In the game, open the map and zoom all the way out.</li><li>Grab a screenshot: Create button on PS5, Share button on Xbox.</li><li>Get it onto this phone with the PlayStation App or Xbox app, then tap Load map.</li></ol>
+    <label class="btn hot" for="mapFile">Load map</label>
+    <p class="mut" style="margin:0;font-size:14px" data-c="emptyNote">It stays on this phone. Nobody’s judging your pins.</p>
+   </div></div>
+   <div class="hint" id="addHint" hidden data-c="addHint">Tap where the good shit is</div>
+  </div>
+  <div class="plist"><input type="search" id="pinQ" placeholder="Search your pins" aria-label="Search your pins"><div class="plist" id="pinList" style="margin:0"></div></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.hero2{display:grid;gap:14px;padding:18px;border-radius:24px;background:var(--p1);border:1px solid var(--line)}
+.big{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.big b{font:800 italic clamp(56px,13vw,88px)/.95 "Bodoni Moda",serif;color:var(--red2)}
+.big span{color:var(--mut);font-weight:800}
+.bar{height:12px;border-radius:99px;background:var(--p2);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:var(--red);transition:width .4s}
+.story{display:flex;align-items:center;gap:14px;width:100%;min-height:72px;padding:14px;text-align:left;border-radius:18px;border:2px dashed var(--line);background:transparent}
+.story.on{border-style:solid;border-color:var(--red);background:var(--p2)}
+.story b{display:block;font-size:17px}
+.story small{display:block;color:var(--mut);font-weight:600;font-size:14px;line-height:1.4}
+.chk{width:44px;height:44px;flex:none;display:grid;place-items:center;padding:0;border-radius:50%;border:2px solid var(--line);background:transparent}
+.chk svg{width:28px;height:18px;fill:#fff;opacity:0}
+.on>.chk,.chk.on{background:var(--red);border-color:var(--red)}
+.on>.chk svg,.chk.on svg{opacity:1}
+.note{margin:12px 2px 0;color:var(--mut);font-size:15px}
+.tg{margin-top:24px}
+.tgh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.tgh h3{font:800 italic clamp(24px,5vw,30px)/1.1 "Bodoni Moda",serif}
+.tgh span{flex:none;color:var(--mut);font-weight:800;font-size:14px}
+.tr{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #47212d80}
+.tr .tl{flex:1}
+.tr .tl>b{font-weight:800}
+.cnt{margin-left:6px;white-space:nowrap;color:var(--mut);font-weight:800;font-size:13px}
+.pb{height:6px;margin:8px 0 2px;border-radius:9px;background:var(--p2);overflow:hidden}
+.pb i{display:block;height:100%;border-radius:9px;background:var(--blush)}
+.mss{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.ms{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--mut);font-size:13px;font-weight:800}
+button.ms{min-height:40px}
+.ms.ok{background:var(--red);border-color:var(--red);color:#fff}
+.ms svg{width:18px;height:12px;fill:#fff}
+.ctr{display:flex;align-items:center;gap:6px;flex:none}
+.ctr input{width:62px;text-align:center;padding:9px 4px;-moz-appearance:textfield;appearance:textfield}
+.ctr input::-webkit-inner-spin-button,.ctr input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+</style>
+<section class="view" data-v="hit-list" hidden>
+ <div class="wrap">
+  <div class="vh"><h2>Hit list</h2><p class="sub" data-c="hitSub">Shit to do before you can cheat</p></div>
+  <div class="hero2">
+   <div class="big"><b id="unlN">0</b><span>of 61 cheats unlocked</span></div>
+   <div class="bar"><i id="unlBar"></i></div>
+   <button class="story" id="storyBtn" aria-pressed="false" data-f="story"><span class="chk" aria-hidden="true"><svg viewBox="0 0 100 64"><use href="#lips"/></svg></span><span><b data-c="storyB">I beat the damn story</b><small>Opens Progress → Cheats and unlocks $250,000, Unlimited Focus, Attack Force and Cycle Weather.</small></span></button>
+  </div>
+  <p class="note" data-c="hitNote">Stuff you did during the story already counts, so you’re not starting from zero. Probably.</p>
+  <div id="taskList"></div>
+ </div>
+</section>
+
+<style>
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.step{display:grid;gap:8px;align-content:start;padding:12px;border-radius:16px;background:var(--p1);border:1px solid var(--line);color:var(--mut);font-size:14px;font-weight:700}
+kbd{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 6px;border-radius:9px;background:var(--p2);border:1px solid var(--line);border-bottom-width:3px;color:var(--ink);font:800 18px/1 Manrope,system-ui,sans-serif}
+.step kbd{justify-self:start;background:var(--red);border-color:#9e1229;color:#fff;font-size:16px}
+.rules{display:grid;gap:4px;margin:12px 0 14px;padding-left:20px;color:var(--mut);font-size:15px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.cgh{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-top:12px}
+.cgh h3{font:800 italic clamp(24px,5vw,30px)/1.1 "Bodoni Moda",serif}
+.cgh p{margin:0;color:var(--mut);font-size:14px;font-weight:700}
+.cc{position:relative;display:grid;gap:8px;align-content:start;padding:14px;border-radius:18px;background:var(--p1);border:1px solid var(--line);overflow:hidden}
+.cc.un{border-color:var(--red)}
+.ct{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.ct h3{padding-top:2px;font-size:19px;font-weight:800;line-height:1.2}
+.fav{width:44px;height:44px;flex:none;display:grid;place-items:center;margin:-8px -8px -8px 0;padding:0;border:0;background:transparent;color:var(--mut)}
+.fav.on{color:var(--red2)}.fav.on .ico{fill:currentColor}
+.ce,.cu{margin:0;color:var(--mut);font-size:15px}
+.cu b{color:var(--ink)}
+.code{display:flex;flex-wrap:wrap;gap:5px}
+.code kbd.pre{opacity:.45}
+.alt{margin:0;color:var(--gold);font-size:13px;font-weight:700}
+.alt .code{display:inline-flex;vertical-align:middle;gap:3px}
+.alt kbd{min-width:24px;height:26px;padding:0 4px;font-size:13px}
+.ca{display:flex;flex-wrap:wrap;gap:8px}
+.cc.un .ca{padding-right:58px}
+.stamp{position:absolute;right:10px;bottom:8px;width:60px;fill:var(--red2);transform:rotate(-14deg);pointer-events:none}
+.src{margin-top:18px;color:var(--mut);font-size:14px}
+@media(max-width:560px){.how{grid-template-columns:minmax(0,1fr)}.step{grid-template-columns:auto 1fr;align-items:center}}
+</style>
+<section class="view" data-v="cheats" hidden>
+ <div class="wrap">
+  <div class="vh"><h2>Cheat sheet</h2><p class="sub">All 61. Zero shame.</p></div>
+  <div class="how">
+   <div class="step"><kbd>↑</kbd><span>Pull out the phone</span></div>
+   <div class="step"><kbd>L1 + R1</kbd><span>Hold both bumpers (LB + RB on Xbox)</span></div>
+   <div class="step"><kbd>← ↑ → ↓</kbd><span>Tap the code on the D-pad. Same arrows on PS5 and Xbox.</span></div>
+  </div>
+  <ul class="rules">
+   <li>Cheats only show up under Progress → Cheats after the story’s done, and each one has its own unlock challenge.</li>
+   <li>Using one turns off saving and trophies until you reload a save.</li>
+   <li data-c="rule3">Cheat cash and spawned rides vanish when you quit. Easy come, easy go.</li>
+  </ul>
+  <input type="search" id="cq" data-cp="cq" placeholder="Find a cheat, you cheater" aria-label="Search cheats">
+  <div class="chips" id="cChips" style="margin-top:10px"></div>
+  <div class="cgrid" id="cheatList"></div>
+  <p class="src">Codes cross-checked against <a href="https://alcasthq.com/gta-6-cheats/" rel="noopener">AlcastHQ</a>, <a href="https://gtabase.com/gta-6/gta-6-cheats-ps5-cheat-codes" rel="noopener">GTA BASE</a> and <a href="https://meowdb.com/gta6/cheats" rel="noopener">MeowDB</a> in December 2026. <span data-c="srcTail">If one doesn’t work, blame them, not me.</span></p>
+ </div>
+</section>
+
+<style>
+.warn{margin:0 0 12px;padding:12px 14px;border-radius:16px;background:var(--p2);font-weight:700;font-size:15px}
+.warn b{color:var(--gold)}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+.gc{display:grid;gap:6px;align-content:start;padding:14px;border-radius:18px;background:var(--p1);border:1px solid var(--line)}
+.gc h4{font-size:17px;font-weight:800}
+.gc p{margin:0;color:var(--mut);font-size:15px}
+.pill{justify-self:start;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:800}
+.pill.ok{background:var(--blush);color:#2a0a13}
+.pill.mid{background:var(--gold);color:#2a0a13}
+.pill.dead{border:1px solid var(--line);color:var(--mut);text-decoration:line-through}
+.pill.info{background:var(--p2);color:var(--ink)}
+.mine{display:grid;gap:10px;margin-top:26px}
+.mine h3{font:800 italic clamp(24px,5vw,30px)/1.1 "Bodoni Moda",serif}
+.gform{display:grid;gap:8px;padding:14px;border-radius:18px;background:var(--p1);border:1px solid var(--line)}
+.grow2{display:flex;flex-wrap:wrap;gap:8px}
+.grow2 select{flex:1;min-width:150px}
+</style>
+<section class="view" data-v="glitches" hidden>
+ <div class="wrap">
+  <div class="vh"><h2>Glitches &amp; fixes</h2><p class="sub">Status as of mid-December 2026</p></div>
+  <p class="warn"><b>Heads up:</b> <span data-c="warn">Patches can kill any of these overnight. Save to a spare slot first, or don’t come crying to me.</span></p>
+  <div class="chips" id="gChips"></div>
+  <div class="ggrid" id="glitchList"></div>
+  <div class="mine" id="mine">
+   <h3 data-c="mineH">Pat’s own sketchy discoveries</h3>
+   <form class="gform" id="gForm">
+    <input type="text" id="gName" maxlength="70" placeholder="What broke?" aria-label="Glitch name">
+    <textarea id="gHow" rows="2" maxlength="400" placeholder="How to pull it off" aria-label="How to do it"></textarea>
+    <div class="grow2"><select id="gStat" aria-label="Status"><option value="works">Works</option><option value="mixed">Hit or miss</option><option value="patched">Patched</option></select><button class="btn hot" type="submit">Add it</button></div>
+   </form>
+   <div class="ggrid" id="myList"></div>
+  </div>
+  <p class="src">Most entries are paraphrased from <a href="https://meowdb.com/gta6/glitches" rel="noopener">MeowDB’s glitch tracker</a>, which has the full, live list.</p>
+ </div>
+</section>
+</main>
+
+<style>
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px 8px 8px;background:#1a0810f2;border-top:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.tabs button{min-height:56px;display:grid;justify-items:center;align-content:center;gap:3px;border:0;border-radius:14px;background:transparent;color:var(--mut);font-size:12px;font-weight:800}
+.tabs button[aria-current=page]{background:var(--red);color:#fff}
+@media(min-width:900px){.tabs{left:50%;right:auto;bottom:14px;width:560px;transform:translateX(-50%);border:1px solid var(--line);border-radius:20px}}
+</style>
+<nav class="tabs" aria-label="Sections">
+ <button data-t="map"><svg class="ico"><use href="#i-map"/></svg>Map</button>
+ <button data-t="hit-list"><svg class="ico"><use href="#i-list"/></svg>Hit list</button>
+ <button data-t="cheats"><svg class="ico"><use href="#i-dpad"/></svg>Cheats</button>
+ <button data-t="glitches"><svg class="ico"><use href="#i-bug"/></svg>Glitches</button>
+</nav>
+
+<style>
+.ov{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:#0a0306e0}
+.panel{width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;display:grid;gap:12px;padding:18px;border-radius:24px;background:var(--p1);border:1px solid var(--line);box-shadow:0 24px 60px #000c}
+.panel.wide{width:min(760px,100%)}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.ph h3{font:800 italic clamp(26px,6vw,34px)/1.1 "Bodoni Moda",serif}
+.ph p{margin:6px 0 0;color:var(--mut);font-size:15px;font-weight:600}
+.x{width:44px;height:44px;flex:none;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--p2);font-size:24px;line-height:1}
+.panel label{display:grid;gap:6px;color:var(--mut);font-size:14px;font-weight:800}
+.panel label.btn{display:inline-flex;color:var(--ink);font-size:15px}
+.lab{color:var(--mut);font-size:14px;font-weight:800}
+.wrapc{flex-wrap:wrap;overflow:visible;padding:0}
+.panel label.tog{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:16px}
+.tog input{width:24px;height:24px;margin:0;accent-color:var(--red)}
+.pb2,.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.panel h4{margin-top:6px;font-size:16px}
+.panel .hlp{margin:0;color:var(--mut);font-size:14px}
+.bigcode{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:6px;cursor:pointer;border-radius:16px}
+.bigcode kbd{min-width:clamp(54px,15vw,86px);height:clamp(54px,15vw,86px);border-radius:16px;font-size:clamp(28px,8vw,46px);transition:transform .15s,background-color .15s,opacity .15s}
+.bigcode kbd.done{opacity:.28}
+.bigcode kbd.now{background:var(--red);border-color:#9e1229;color:#fff;transform:scale(1.08)}
+.clpos{min-height:1.6em;margin:0;text-align:center;color:var(--blush);font-weight:800}
+@media(max-width:600px){.ov{place-items:end center;padding:0}.panel{width:100%;max-height:92vh;border-radius:24px 24px 0 0}}
+.toast{pointer-events:none;position:fixed;left:16px;right:16px;top:14px;z-index:60;width:fit-content;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:99px;background:var(--blush);color:#2a0a13;font-weight:800;box-shadow:0 12px 30px #000a}
+.toast svg{width:26px;height:17px;fill:var(--red);flex:none}
+</style>
+<div class="ov" id="pinOv" hidden>
+ <form class="panel" id="pinForm">
+  <div class="ph"><h3 id="pinH">New pin</h3><button type="button" class="x" data-close aria-label="Close">×</button></div>
+  <label>Name<input type="text" id="pName" maxlength="60" data-cp="pName" placeholder="What’s here, genius?"></label>
+  <div class="lab">Type</div>
+  <div class="chips wrapc" id="pCats"></div>
+  <label>Notes<textarea id="pNote" rows="3" maxlength="400" placeholder="How to get there, what it’s for"></textarea></label>
+  <label class="tog"><input type="checkbox" id="pDone">Done with it</label>
+  <div class="pb2"><button type="button" class="btn" id="pDel">Delete</button><span class="grow"></span><button type="submit" class="btn hot">Pin it</button></div>
+ </form>
+</div>
+<div class="ov" id="callOv" hidden>
+ <div class="panel wide">
+  <div class="ph"><div><h3 id="callH">Cheat</h3><p>Phone out (↑), hold L1 + R1 (LB + RB on Xbox), then tap these in order.</p></div><button type="button" class="x" data-close aria-label="Close">×</button></div>
+  <div class="bigcode" id="callCode" role="button" tabindex="0" aria-label="Next arrow"></div>
+  <p class="clpos" id="callPos" aria-live="polite"></p>
+  <div class="row" style="justify-content:center"><button class="btn" id="callBack">Back</button><button class="btn hot" id="callNext">Next arrow</button><button class="btn" id="callReset">Start over</button></div>
+ </div>
+</div>
+<div class="ov" id="setOv" hidden>
+ <div class="panel">
+  <div class="ph"><h3>Settings</h3><button type="button" class="x" data-close aria-label="Close">×</button></div>
+  <label class="tog"><input type="checkbox" id="rawTog" checked>Swearing on</label>
+  <p class="hlp">Turn it off when there are kids around.</p>
+  <h4>Cover photo</h4>
+  <p class="hlp">Put one of your own game captures across the top.</p>
+  <div class="row"><label class="btn" for="coverFile">Choose photo</label><button class="btn" id="coverDel">Remove</button></div>
+  <input type="file" id="coverFile" accept="image/*" class="vhide" tabindex="-1">
+  <h4>Map</h4>
+  <p class="hlp">Pins stay put on the picture. If a new screenshot is framed differently, they’ll be off.</p>
+  <div class="row"><label class="btn" for="mapFile">Replace map</label><button class="btn" id="mapDel">Remove map</button></div>
+  <h4>Backup</h4>
+  <p class="hlp">Pins, counters and unlocks live in this browser only. Copy a backup to keep them safe or move them to another phone. Photos aren’t included.</p>
+  <div class="row"><button class="btn" id="bkCopy">Copy backup</button><button class="btn" id="bkLoad">Restore</button></div>
+  <textarea id="bkText" rows="3" placeholder="Paste a backup here, then tap Restore" aria-label="Backup text"></textarea>
+  <p class="hlp" id="bkMsg" aria-live="polite"></p>
+  <h4>Start fresh</h4>
+  <div class="row"><button class="btn" id="resetBtn">Reset all progress</button></div>
+ </div>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const AR={U:'↑',D:'↓',L:'←',R:'→'},AW={U:'up',D:'down',L:'left',R:'right'};
+const LIPS='<svg viewBox="0 0 100 64" aria-hidden="true"><use href="#lips"/></svg>';
+const rm=matchMedia('(prefers-reduced-motion: reduce)');
+
+/* Copy: [swearing on, swearing off] */
+const T={
+ mapH:['The damn map','The map'],
+ emptyH:['No map? Then what the hell are we doing here?','No map yet. Let’s fix that.'],
+ emptyNote:['It stays on this phone. Nobody’s judging your pins.','It stays on this phone.'],
+ addHint:['Tap where the good shit is','Tap where the good stuff is'],
+ pName:['What’s here, genius?','What’s here?'],
+ noPins:['Zero pins. Bold strategy.','No pins yet.'],
+ hitSub:['Shit to do before you can cheat','Stuff to do before you can cheat'],
+ storyB:['I beat the damn story','I beat the story'],
+ hitNote:['Stuff you did during the story already counts, so you’re not starting from zero. Probably.','Stuff you did during the story already counts, so you’re not starting from zero.'],
+ rule3:['Cheat cash and spawned rides vanish when you quit. Easy come, easy go.','Cheat cash and spawned rides vanish when you quit.'],
+ cq:['Find a cheat, you cheater','Search cheats, effects or unlocks'],
+ srcTail:['If one doesn’t work, blame them, not me.','If one doesn’t work, check the full lists there.'],
+ warn:['Patches can kill any of these overnight. Save to a spare slot first, or don’t come crying to me.','Patches can kill any of these overnight. Save to a spare slot first.'],
+ mineH:['Pat’s own sketchy discoveries','Pat’s finds'],
+ callDone:['Done. Look for the + Cheat notice, then go cause some damn problems.','Done. Look for the + Cheat notice on screen.'],
+ g_hunt:['Treasure hunting','Treasure hunting'],
+ g_speed:['Go fast, fall far','Go fast, fall far'],
+ g_chill:['Get swole, chill out','Get fit, chill out'],
+ g_fire:['Blow shit up','Blow stuff up'],
+ g_heat:['Piss off the cops','Annoy the cops'],
+ g_duo:['Partner in crime','Partner in crime'],
+ g_cash:['Money moves','Money moves'],
+ g_sets:['Challenge grind','Challenge grind'],
+ gc_myth:['Not glitches, you donut','Not actually glitches'],
+ pinSaved:['Pinned. Look at you, cartographer.','Pinned.'],
+ mapLoaded:['Map loaded. Now go do some crimes.','Map loaded.'],
+ bkCopied:['Backup copied. Don’t lose it, dumbass.','Backup copied. Keep it somewhere safe.'],
+ wiped:['Wiped. Fresh start, fresh mistakes.','Wiped. Fresh start.'],
+ fanSub:['Other nerds already pinned everything. Steal their homework.','The community already pinned most of it.'],
+ fanTip:['Spotted something good? Flip to My map and pin it so it lands on your Hit list.','Spotted something good? Flip to My map and pin it so it lands on your Hit list.'],
+ fanBlockedH:['Claude’s preview won’t load the damn fan map','The fan map can’t load in this preview'],
+ noUnl:['Nothing unlocked yet. Get to work.','Nothing unlocked yet.'],
+ noMine:['Nothing yet. Go break something.','Nothing added yet.']
+};
+const QUIPS=[
+ ['Built for one absolute menace.','Built for one absolute menace.'],
+ ['Rockstar took 13 damn years. Read the cheat sheet, Pat.','Rockstar took 13 years. Read the cheat sheet, Pat.'],
+ ['Save your game, dumbass.','Save your game, Pat.'],
+ ['Cheat codes for a guy who can’t be trusted with real money.','Cheat codes for a guy who can’t be trusted with real money.'],
+ ['Warning: contains shit Pat should already know.','Warning: contains stuff Pat should already know.']
+];
+const WIN=[
+ ['Go be a menace.','Go be a menace.'],
+ ['Hell yeah.','Heck yeah.'],
+ ['Cheaters never prosper, except right now.','Cheaters never prosper, except right now.'],
+ ['Your mom would be so proud.','Your mom would be so proud.'],
+ ['Absolute legend shit.','Legend behavior.']
+];
+
+/* Cheats: id, type, name, effect, code, unlock, alternate code */
+const VP='LURDL',FP='DDURRULL';
+const CC=[['player','Player'],['combat','Combat'],['ride','Rides'],['world','World'],['filter','Filters']];
+const CN=Object.fromEntries(CC);
+const CH=[
+['money','player','$250,000','Adds $250,000 right now','URDLULDR','Finish the story'],
+['drunk','player','Drunk','Gets you and your partner drunk','ULRUULRULR','Spend $2,500 on alcohol'],
+['heat','player','Raise Heat Level','Raises heat across the whole map','LDRDUDU','Shake a 3-star wanted level 25 times'],
+['wanted','player','Raise Wanted Level','Bumps up your wanted level','LDRDURU','Shake a 3-star wanted level 50 times'],
+['focus','player','Unlimited Focus','Focus never runs out','DUUDUDUDUR','Finish the story','DUUDDDUDUR'],
+['nofall','player','No Fall Damage','Falls stop hurting','DUUUUUUUD','Survive a 40 ft freefall 20 times'],
+['chute','player','Parachute','Hands you a parachute','RULURULUR','50 skydives or BASE jumps from 300 ft or higher'],
+['armor','player','Body Armor','Gives you body armor','DULUUUUUDD','Complete 100 workouts'],
+['repair','player','Repair Vehicle','Fully fixes the ride you’re in','RDDRDRRD','Win 10 races at Gellhorn Raceway, Thrillbilly Mud Club and Boone Speedway'],
+['nitro','player','Unlimited Nitrous','Nitrous and fuel never run out','RDDRDRRL','Complete 50 stunt jumps'],
+['maxammo','combat','Max Ammo','Tops off every weapon','DURDLLUUDL','25 bronze-or-better shooting range medals'],
+['infammo','combat','Infinite Ammo','Ammo never runs out','DURDLLUDDD','25 silver-or-better shooting range medals'],
+['noreload','combat','No Reload','No ammo used, no reloading','DURDLLUDDU','25 gold shooting range medals'],
+['explosives','combat','All Explosive Weapons','Every explosive weapon, fully loaded','RULURULUL','Throw 100 grenades'],
+['fireammo','combat','Incendiary Ammo','Your bullets set targets on fire','DURDLDURDD','Burn 100 enemies with fire'],
+['bottles','combat','Exploding Bottles','Bottles blow up when they’re hit','DULLRDDUL','Throw 100 Molotovs'],
+['shotgun','combat','Explosive Shotgun','A Mason & Keen Shortstraw that fires explosive shells','DURDLDURDL','Hit 100 enemies with explosive damage'],
+['hat','combat','Hauners H-AT','Adds the Hauners H-AT','RULURULUU','Blow up 100 vehicles'],
+['attack','combat','Attack Force','Shots and punches send people flying','DULLRDDUD','Finish the story'],
+['balls','combat','Exploding Balls','Sports balls explode on impact','DULLRDDUR','Hit 20 enemies with explosive damage'],
+['vforce','combat','Vehicle Force','Anyone you hit with a car goes flying','DULLRDLUD','Take out 25 enemies with a vehicle'],
+['ambulance','ride','Interstate Ambulance','',VP+'RRR','Discover it in the Progress menu'],
+['airboat','ride','Airboat 09','',VP+'DUR','5 Survival challenges'],
+['banshee','ride','Bravado Banshee','',VP+'RUL','All Combat challenges'],
+['bmx','ride','Tuff BMX','',VP+'LUR','5 Fitness challenges'],
+['boomazoom','ride','Maibatsu Boomazoom','',VP+'LUL','5 Shopping challenges'],
+['carbon','ride','Nagasaki Carbon RS','',VP+'LUU','All Exploration challenges'],
+['dominator','ride','’65 Vapid Dominator','',VP+'RLR','All Fitness challenges'],
+['emerus','ride','Progen Emerus','',VP+'RUR','All Vehicle challenges'],
+['flamingo','ride','Inflatable Flamingo','',VP+'DUD','Destroy 50 cocaine flamingos'],
+['pumper','ride','MTL Pumper','',VP+'RRU','Discover it in the Progress menu'],
+['taxi','ride','Vapid Stanier G2 Taxi','',VP+'RRL','5 Sports challenges'],
+['lazer','ride','Hauners P-996 Lazer','',VP+'UUD','Complete every challenge'],
+['dozer','ride','HVY Bulldozer','',VP+'RRD','Discover it in the Progress menu'],
+['mallard','ride','Lapwing Mallard','',VP+'UUU','5 Vehicle challenges'],
+['golfer','ride','Brimstone Golfer','',VP+'RUD','All Sports challenges'],
+['rhino','ride','Hauners Rhino Tank','',VP+'RLU','All Survival challenges'],
+['sanchez','ride','Maibatsu Sanchez','',VP+'LRU','5 Criminal challenges'],
+['sparrow','ride','Nagasaki Sea Sparrow','',VP+'UUR','5 Exploration challenges'],
+['speeder','ride','Speeder 700 GT','',VP+'DUU','5 Combat challenges'],
+['thrax','ride','Truffade Thrax','',VP+'RUU','All Shopping challenges'],
+['bobber','ride','Western Zombie Bobber','',VP+'LUD','All Criminal challenges'],
+['timefwd','world','Move Time Forward','Skips the clock ahead','DRUDRUU','Find 10 collectible watches'],
+['timepause','world','Pause Time of Day','Freezes the time of day','DRUDRUL','Find 20 collectible watches'],
+['weather','world','Cycle Weather','Cycles through the weather','DRUDRUR','Finish the story'],
+['golden','filter','Golden Hour','Golden tint with widescreen bars',FP+'UU','Spend 4 hours holding hands'],
+['sugar','filter','Powdered Sugar','White world with sparkles',FP+'UR','Scan all space debris with WAiNK'],
+['pinhole','filter','Pinhole','Pinhole-camera look',FP+'UD','Clear 25 gang operations with your partner'],
+['neon','filter','Neon Jungle','Neon highlights everywhere',FP+'UL','Discover all 16 Girlypop Vehicles'],
+['yester','filter','Yesteryear','Black-and-white old TV',FP+'RU','Discover the Ridgeway'],
+['cata','filter','Cataclysm','Murky smoke over everything',FP+'RR','Discover Martha’s Vamos in the Progress menu (shed in Bonanza)'],
+['tape','filter','Videotape','Old videotape look',FP+'RD','Complete 50 activities with your partner'],
+['mirror','filter','Dark Mirror','Black world, flipped upside down',FP+'RL','Make $500,000 selling vehicles'],
+['migraine','filter','Migraine','Blurry, warped screen',FP+'DU','Survive 6 minutes at a 6-star wanted level'],
+['doll','filter','Dollhouse','Vivid colors in a narrow frame',FP+'DR','Spend 8 hours with your partner'],
+['bubble','filter','Bubblegum','Purple and yellow world with sparkles',FP+'DD','Find all 24 Vice City Flamingos cards'],
+['ff','filter','Fast Forward','Motion blur and speedy clouds',FP+'DL','Complete 50 meditations'],
+['fish','filter','Fisheye','Fisheye lens',FP+'LU','Catch 100 fish'],
+['faded','filter','Faded Glory','Old color-TV look',FP+'LR','Rob 50 stores with your partner'],
+['pixel','filter','Pixel Art','Pixelated screen',FP+'LD','Make $250,000 selling collectibles'],
+['hell','filter','Hellscape','Red-orange world with heat haze',FP+'LL','Steal 100 cop vehicles']
+];
+const CHEATS=CH.map(([id,c,n,e,k,u,alt])=>({id,c,n,e:e||'Spawns it right where you stand',k,u,alt}));
+const CBY=Object.fromEntries(CHEATS.map(x=>[x.id,x]));
+
+/* Hit list: id, group, label, is counter, milestones [count | 'done' | 'all', cheat] */
+const TK=[
+['story','story','Finish the main story',0,[['done','money'],['done','focus'],['done','attack'],['done','weather']]],
+['watch','hunt','Collectible watches found',1,[[10,'timefwd'],[20,'timepause']]],
+['cards','hunt','Vice City Flamingos cards',1,[[24,'bubble']]],
+['girly','hunt','Girlypop Vehicles discovered',1,[[16,'neon']]],
+['flam','hunt','Cocaine flamingos destroyed',1,[[50,'flamingo']]],
+['debris','hunt','Scan all space debris with WAiNK',0,[['done','sugar']]],
+['ridge','hunt','Discover the Ridgeway',0,[['done','yester']]],
+['vamos','hunt','Discover Martha’s Vamos (shed in Bonanza)',0,[['done','cata']]],
+['ambo','hunt','Discover the Interstate Ambulance',0,[['done','ambulance']]],
+['pump','hunt','Discover the MTL Pumper',0,[['done','pumper']]],
+['dozer','hunt','Discover the HVY Bulldozer',0,[['done','dozer']]],
+['race','speed','Race wins at Gellhorn, Thrillbilly Mud Club and Boone Speedway',1,[[10,'repair']]],
+['stunt','speed','Stunt jumps',1,[[50,'nitro']]],
+['sky','speed','Skydives or BASE jumps from 300 ft+',1,[[50,'chute']]],
+['fall','speed','40 ft freefalls survived',1,[[20,'nofall']]],
+['work','chill','Workouts',1,[[100,'armor']]],
+['med','chill','Meditations',1,[[50,'ff']]],
+['fish','chill','Fish caught',1,[[100,'fish']]],
+['bronze','fire','Range medals, bronze or better',1,[[25,'maxammo']]],
+['silver','fire','Range medals, silver or better',1,[[25,'infammo']]],
+['gold','fire','Gold range medals',1,[[25,'noreload']]],
+['gren','fire','Grenades thrown',1,[[100,'explosives']]],
+['molo','fire','Molotovs thrown',1,[[100,'bottles']]],
+['burn','fire','Enemies burned',1,[[100,'fireammo']]],
+['boom','fire','Enemies hit with explosives',1,[[20,'balls'],[100,'shotgun']]],
+['blow','fire','Vehicles blown up',1,[[100,'hat']]],
+['run','fire','Enemies taken out with a vehicle',1,[[25,'vforce']]],
+['lose','heat','3-star wanted levels shaken',1,[[25,'heat'],[50,'wanted']]],
+['cops','heat','Cop vehicles stolen',1,[[100,'hell']]],
+['six','heat','Survive 6 minutes at 6 stars',0,[['done','migraine']]],
+['hands','duo','4 hours holding hands',0,[['done','golden']]],
+['eight','duo','8 hours with your partner',0,[['done','doll']]],
+['gang','duo','Gang operations cleared together',1,[[25,'pinhole']]],
+['acts','duo','Activities with your partner',1,[[50,'tape']]],
+['rob','duo','Stores robbed together',1,[[50,'faded']]],
+['booze','cash','Spend $2,500 on alcohol',0,[['done','drunk']]],
+['vsell','cash','Make $500,000 selling vehicles',0,[['done','mirror']]],
+['csell','cash','Make $250,000 selling collectibles',0,[['done','pixel']]],
+['ssurv','sets','Survival challenges',1,[[5,'airboat'],['all','rhino']]],
+['scomb','sets','Combat challenges',1,[[5,'speeder'],['all','banshee']]],
+['sfit','sets','Fitness challenges',1,[[5,'bmx'],['all','dominator']]],
+['sshop','sets','Shopping challenges',1,[[5,'boomazoom'],['all','thrax']]],
+['sexp','sets','Exploration challenges',1,[[5,'sparrow'],['all','carbon']]],
+['sveh','sets','Vehicle challenges',1,[[5,'mallard'],['all','emerus']]],
+['sspt','sets','Sports challenges',1,[[5,'taxi'],['all','golfer']]],
+['scrim','sets','Criminal challenges',1,[[5,'sanchez'],['all','bobber']]],
+['every','sets','Every challenge done',0,[['done','lazer']]]
+];
+const TASKS=TK.map(([id,g,t,c,m])=>({id,g,t,c:!!c,m}));
+const TGN=[['hunt','g_hunt'],['speed','g_speed'],['chill','g_chill'],['fire','g_fire'],['heat','g_heat'],['duo','g_duo'],['cash','g_cash'],['sets','g_sets']];
+
+/* Glitches: group, status, name, how */
+const GC=[['money','Money'],['trick','Tricks'],['funny','Funny bugs'],['fix','Stuck? Try this'],['myth','gc_myth']];
+const STS={works:['Works','ok'],mixed:['Hit or miss','mid'],patched:['Patched','dead'],claim:['One report','mid'],bug:['Seen in game','info'],fix:['Fix found','ok'],nofix:['No fix yet','dead'],myth:['Busted','info']};
+const GLITCHES=[
+['money','works','Apollo Aggregates loot loop','Grab the loot at Apollo Aggregates and stash the bags in your car. Save to a slot, load that same slot, and the loot’s back. Sell it at Brian’s Lockup or Donnie’s trailer. Roughly $4k–$11k a lap, last seen working Nov 21.'],
+['money','patched','Crouch bag drop','Dropping a stash bag and grabbing it again while crouched used to double what was inside. Players say it died around Dec 8.'],
+['money','mixed','Store robbery reset','Rob the stores near Jason’s place, then restart and quit a mission that opens with a cutscene. The stores are supposed to reopen. Works for some people, not others.'],
+['money','claim','Stash bag overfill','One player says stopping at $2,800 of product and cracking the safe last squeezed $4,000 into a bag that caps at $3,200.'],
+['trick','works','60 fps on Xbox','Needs a Series X|S and a 120 Hz screen. Set the console to 60 Hz, switch it to 120 Hz from the guide during the intro, then hop to another game and back. The frame rate can climb past 30, up to 60.'],
+['trick','works','Fall under the map','Squeeze between a parked car and a fence, then take out the phone and you drop through the floor. Save first.'],
+['trick','works','Walk through walls','Crouch into a tight corner, or nose a car in at an angle, then pull out the phone.'],
+['trick','mixed','First-person lock','Bind Camera in the controller settings, sit in a car, open the phone, then tap the camera button fast. A fix was listed for Nov 30, but Dec 1 videos still show it.'],
+['trick','claim','Prologue boat escape','Jump off the roof, run the alley and steal a boat to skip the police chase. Only one report so far.'],
+['funny','bug','Swingset launch','The classic is back: cars that touch a swingset get flung across the map.'],
+['funny','bug','Vanishing traffic','Cars up ahead sometimes just blink out of existence. Harmless.'],
+['funny','bug','Stowaway bike','A bike can ride along inside a moving trailer for a few seconds before it tumbles out.'],
+['funny','claim','Cloning basketballs','Screenshots show basketballs copying themselves.'],
+['fix','fix','Hold prompts won’t fill','Turn on Simplified Minigames. On a pro controller, switch off trigger stops too.'],
+['fix','fix','No calls or story markers after a mission','Close the game all the way and restart it. Rest mode doesn’t count.'],
+['fix','fix','Guns gone from the trunk','Keep your guns in your own car.'],
+['fix','fix','Brian’s Lockup money missing','It shows up after Brian’s next mission.'],
+['fix','fix','Donnie didn’t pay at the trailer','Sleep about a day in the game, then check Jason’s mailbox.'],
+['fix','fix','A crash ate your progress','Look under Load Game for an autosave, and save by hand often.'],
+['fix','nofix','Standout car disappeared','Park standout cars in a garage before you reload or start a mission.'],
+['fix','nofix','Side job vanished','If the person in a side job dies or leaves, the job can disappear. Save before side jobs.'],
+['myth','myth','The D-pad “money glitch”','That’s just the $250,000 cheat, and it switches off saving and trophies for the session.'],
+['myth','myth','Money gone after Chapter 1','That’s the story, not a bug: only up to $5,000 of Family Savings carries over.'],
+['myth','myth','Planes flying through buildings','That’s the Reduced Vehicle Damage setting doing its thing.']
+].map(([c,s,t,h])=>({c,s,t,h}));
+
+/* Map pin types */
+const PC=[['mis','Mission','#ff4a66','M'],['col','Collectible','#f2c14e','C'],['ride','Ride','#3fd0bc','R'],['act','Activity','#ff8fc0','A'],['shop','Shop','#8fb6ff','S'],['cash','Money','#c6f06a','$'],['sec','Secret','#b892ff','?']].map(([k,n,col,l])=>({k,n,col,l}));
+const PCB=Object.fromEntries(PC.map(c=>[c.k,c]));
+const TABS=['map','hit-list','cheats','glitches'];
+
+/* State */
+const KEY='pats-gta6-helper.v1';
+const DEF=()=>({pins:[],cnt:{},flag:{},man:{},fav:{},my:[],tab:'map',mapMode:'fan',hide:[],hideDone:false,cf:'all',gf:'all',raw:true,lastCat:'mis'});
+let S=DEF(),D={},canSave=true;
+const qi=Math.floor(Math.random()*QUIPS.length);
+const sid=(v,p)=>String(v??'').replace(/[^a-z0-9]/gi,'').slice(0,24)||p+Math.random().toString(36).slice(2,8);
+function clean(st){
+ const o=Object.assign(DEF(),st&&typeof st==='object'?st:{});
+ o.pins=(Array.isArray(o.pins)?o.pins:[]).filter(p=>p&&isFinite(p.x)&&isFinite(p.y)).map(p=>({id:sid(p.id,'p'),x:Math.min(1,Math.max(0,+p.x)),y:Math.min(1,Math.max(0,+p.y)),t:String(p.t||'Pin').slice(0,60),n:String(p.n||'').slice(0,400),d:!!p.d,c:PCB[p.c]?p.c:'mis'}));
+ o.my=(Array.isArray(o.my)?o.my:[]).filter(g=>g&&g.t).map(g=>({id:sid(g.id,'g'),t:String(g.t).slice(0,70),h:String(g.h||'').slice(0,400),s:STS[g.s]?g.s:'works'}));
+ for(const k of ['cnt','flag','man','fav']) if(!o[k]||typeof o[k]!=='object'||Array.isArray(o[k])) o[k]={};
+ if(!Array.isArray(o.hide)) o.hide=[];
+ if(!TABS.includes(o.tab)) o.tab='map';
+ if(!['all','fav','unl',...CC.map(c=>c[0])].includes(o.cf)) o.cf='all';
+ if(!['all','mine',...GC.map(c=>c[0])].includes(o.gf)) o.gf='all';
+ o.raw=o.raw!==false; o.hideDone=!!o.hideDone;
+ if(!PCB[o.lastCat]) o.lastCat='mis';
+ if(o.mapMode!=='mine') o.mapMode='fan';
+ return o;
+}
+function load(){try{const r=localStorage.getItem(KEY);return r?JSON.parse(r):null}catch(e){canSave=false;return null}}
+function save(){if(!canSave)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){canSave=false;$('nosave').classList.add('show')}}
+const tr=k=>{const v=T[k];return v?v[S.raw?0:1]:k};
+const pick=a=>a[Math.floor(Math.random()*a.length)][S.raw?0:1];
+function hit(t,m){const n=m[0];if(n==='done')return !!S.flag[t.id];if(n==='all')return !!S.flag[t.id+'.all'];return (S.cnt[t.id]|0)>=n}
+function derive(){const d={};for(const t of TASKS)for(const m of t.m)if(hit(t,m))d[m[1]]=1;return d}
+const unl=id=>!!(S.man[id]||D[id]);
+const nUnl=()=>CHEATS.reduce((a,c)=>a+(unl(c.id)?1:0),0);
+
+let tT;
+function toast(msg,kiss){const t=$('toast');t.innerHTML=(kiss?LIPS:'')+'<span></span>';t.lastChild.textContent=msg;t.hidden=false;clearTimeout(tT);tT=setTimeout(()=>{t.hidden=true},2800)}
+function commit(fn){
+ const before=new Set(CHEATS.filter(c=>unl(c.id)).map(c=>c.id));
+ fn(); D=derive();
+ const fresh=CHEATS.filter(c=>unl(c.id)&&!before.has(c.id));
+ if(fresh.length) toast((fresh.length>1?`${fresh.length} cheats unlocked. `:`Unlocked: ${fresh[0].n}. `)+pick(WIN),true);
+ save(); render();
+}
+function applyCopy(){
+ document.querySelectorAll('[data-c]').forEach(el=>{el.textContent=tr(el.dataset.c)});
+ document.querySelectorAll('[data-cp]').forEach(el=>{el.placeholder=tr(el.dataset.cp)});
+}
+function render(){
+ const f=document.activeElement?.dataset?.f;
+ renderHead(); renderHit(); renderCheats(); renderPins(); renderGlitch(); applyCopy();
+ if(f){const el=document.querySelector(`[data-f="${f}"]`);if(el&&el!==document.activeElement)el.focus({preventScroll:true})}
+}
+function renderHead(){
+ const n=nUnl(),todo=S.pins.filter(p=>!p.d).length;
+ $('hstat').textContent=`${n} of 61 cheats unlocked`+(todo?` · ${todo} pin${todo>1?'s':''} to hit`:'');
+ $('quip').textContent=QUIPS[qi][S.raw?0:1];
+}
+
+/* Cheats */
+const preLen=c=>c.c==='ride'?5:c.c==='filter'?8:0;
+const keys=(k,pre)=>[...k].map((x,i)=>`<kbd${i<pre?' class="pre"':''}>${AR[x]}</kbd>`).join('');
+const spoken=k=>[...k].map(x=>AW[x]).join(', ');
+function card(c){
+ const u=unl(c.id),d=!!D[c.id],f=!!S.fav[c.id];
+ return `<article class="cc${u?' un':''}" data-id="${c.id}">
+<div class="ct"><h3>${esc(c.n)}</h3><button class="fav${f?' on':''}" data-act="fav" data-f="fav-${c.id}" aria-pressed="${f}" aria-label="Favorite ${esc(c.n)}"><svg class="ico"><use href="#i-heart"/></svg></button></div>
+<p class="ce">${esc(c.e)}</p>
+<div class="code" role="img" aria-label="Code: ${spoken(c.k)}">${keys(c.k,preLen(c))}</div>
+${c.alt?`<p class="alt">Not working? One site lists <span class="code" role="img" aria-label="${spoken(c.alt)}">${keys(c.alt,0)}</span></p>`:''}
+<p class="cu"><b>Unlock:</b> ${esc(c.u)}</p>
+<div class="ca"><button class="btn" data-act="big" data-f="big-${c.id}">Big arrows</button><button class="btn${u?' on':''}" data-act="unl" data-f="unl-${c.id}" aria-pressed="${u}"${d?' disabled title="Unlocked from your hit list"':''}>${u?'Unlocked':'Mark unlocked'}</button></div>
+${u?'<svg class="stamp" viewBox="0 0 100 64" aria-hidden="true"><use href="#lips"/></svg>':''}
+</article>`;
+}
+function renderCheats(){
+ const q=$('cq').value.trim().toLowerCase(),cf=S.cf;
+ $('cChips').innerHTML=[['all','All'],['fav','Faves'],['unl','Unlocked'],...CC].map(([k,n])=>`<button class="chip${cf===k?' on':''}" data-cf="${k}" aria-pressed="${cf===k}">${n}</button>`).join('');
+ let list=CHEATS.filter(c=>!q||(c.n+' '+c.e+' '+c.u).toLowerCase().includes(q));
+ if(cf==='fav')list=list.filter(c=>S.fav[c.id]);else if(cf==='unl')list=list.filter(c=>unl(c.id));else if(cf!=='all')list=list.filter(c=>c.c===cf);
+ let h='';
+ if(!list.length) h=`<p class="mut" style="grid-column:1/-1;margin:0">${cf==='fav'&&!q?'No faves yet. Tap a heart.':cf==='unl'&&!q?esc(tr('noUnl')):'Nothing matches that.'}</p>`;
+ else if(q||cf==='fav'||cf==='unl') h=list.map(card).join('');
+ else{
+  if(cf==='all'){const fv=list.filter(c=>S.fav[c.id]);if(fv.length){h+='<div class="cgh"><h3>Faves</h3></div>'+fv.map(card).join('');list=list.filter(c=>!S.fav[c.id])}}
+  for(const [k,n] of CC){
+   const g=list.filter(c=>c.c===k); if(!g.length)continue;
+   const tip=k==='ride'?'<p>Every ride code starts ← ↑ → ↓ ←. Only the last 3 change.</p>':k==='filter'?'<p>Every filter code starts ↓ ↓ ↑ → → ↑ ← ←. Only the last 2 change.</p>':'';
+   h+=`<div class="cgh"><h3>${n}</h3>${tip}</div>`+g.map(card).join('');
+  }
+ }
+ $('cheatList').innerHTML=h;
+}
+
+/* Code caller */
+let callC=null,callI=0;
+function drawCall(){
+ const k=[...callC.k];
+ $('callCode').innerHTML=k.map((x,i)=>`<kbd class="${i<callI?'done':i===callI?'now':''}">${AR[x]}</kbd>`).join('');
+ $('callPos').textContent=callI>=k.length?tr('callDone'):`Arrow ${callI+1} of ${k.length}: ${AW[k[callI]]}`;
+ $('callNext').disabled=callI>=k.length; $('callBack').disabled=callI===0;
+}
+function openCall(id){callC=CBY[id];callI=0;$('callH').textContent=callC.n;drawCall();openOv('callOv',$('callCode'))}
+function callStep(d){if(!callC)return;callI=Math.max(0,Math.min(callC.k.length,callI+d));drawCall()}
+
+/* Hit list */
+function msChip(t,m){
+ const ok=hit(t,m),c=CBY[m[1]],tail=ok?LIPS:'';
+ if(m[0]==='all')return `<button class="ms${ok?' ok':''}" data-all="${t.id}" data-f="all-${t.id}" aria-pressed="${ok}">All done → ${esc(c.n)}${tail}</button>`;
+ if(m[0]==='done')return `<span class="ms${ok?' ok':''}">${esc(c.n)}${tail}</span>`;
+ return `<span class="ms${ok?' ok':''}">${m[0]} → ${esc(c.n)}${tail}</span>`;
+}
+function taskRow(t){
+ const ms=`<div class="mss">${t.m.map(m=>msChip(t,m)).join('')}</div>`;
+ if(t.c){
+  const v=S.cnt[t.id]|0,goal=Math.max(...t.m.filter(m=>typeof m[0]==='number').map(m=>m[0]));
+  return `<div class="tr"><div class="tl"><b>${esc(t.t)}</b><span class="cnt">${v} / ${goal}</span><div class="pb"><i style="width:${Math.min(100,v/goal*100).toFixed(1)}%"></i></div>${ms}</div><div class="ctr"><button class="sq" data-inc="${t.id}" data-d="-1" data-f="dec-${t.id}" aria-label="One less: ${esc(t.t)}">−</button><input type="number" inputmode="numeric" min="0" max="9999" value="${v}" data-n="${t.id}" data-f="n-${t.id}" aria-label="${esc(t.t)}"><button class="sq" data-inc="${t.id}" data-d="1" data-f="inc-${t.id}" aria-label="One more: ${esc(t.t)}">+</button></div></div>`;
+ }
+ const ok=!!S.flag[t.id];
+ return `<div class="tr"><div class="tl"><b>${esc(t.t)}</b>${ms}</div><button class="chk${ok?' on':''}" data-flag="${t.id}" data-f="flag-${t.id}" aria-pressed="${ok}" aria-label="Done: ${esc(t.t)}">${LIPS}</button></div>`;
+}
+function renderHit(){
+ const n=nUnl();
+ $('unlN').textContent=n; $('unlBar').style.width=(n/61*100).toFixed(1)+'%';
+ const st=!!S.flag.story; $('storyBtn').classList.toggle('on',st); $('storyBtn').setAttribute('aria-pressed',st);
+ let h='';
+ const todo=S.pins.filter(p=>!p.d);
+ if(todo.length) h+=`<section class="tg"><div class="tgh"><h3>On your map</h3><span>${todo.length} to hit</span></div>${todo.slice(0,40).map(p=>{const c=PCB[p.c]||PC[0];return `<div class="tr"><span class="dotc" style="--c:${c.col}"></span><div class="tl"><b>${esc(p.t)}</b><span class="cnt">${c.n}</span></div><button class="btn" data-goto="${p.id}" data-f="goto-${p.id}">Show</button></div>`}).join('')}</section>`;
+ for(const [g,key] of TGN){
+  const ts=TASKS.filter(t=>t.g===g); let tot=0,got=0;
+  for(const t of ts)for(const m of t.m){tot++;if(hit(t,m))got++}
+  h+=`<section class="tg"><div class="tgh"><h3>${esc(tr(key))}</h3><span>${got}/${tot}</span></div>${ts.map(taskRow).join('')}</section>`;
+ }
+ $('taskList').innerHTML=h;
+}
+
+/* Glitches */
+function gCard(g,mine){
+ const [lab,cls]=STS[g.s]||STS.claim;
+ return `<article class="gc"><span class="pill ${cls}">${lab}</span><h4>${esc(g.t)}</h4>${g.h?`<p>${esc(g.h)}</p>`:''}${mine?`<button class="btn" data-gdel="${g.id}" data-f="gdel-${g.id}" style="justify-self:start">Delete</button>`:''}</article>`;
+}
+function renderGlitch(){
+ const gf=S.gf;
+ $('gChips').innerHTML=[['all','All'],...GC.map(([k,n])=>[k,T[n]?tr(n):n]),['mine','Pat’s finds']].map(([k,n])=>`<button class="chip${gf===k?' on':''}" data-gf="${k}" aria-pressed="${gf===k}">${esc(n)}</button>`).join('');
+ $('glitchList').innerHTML=gf==='mine'?'':GLITCHES.filter(g=>gf==='all'||g.c===gf).map(g=>gCard(g)).join('');
+ $('myList').innerHTML=S.my.map(g=>gCard(g,true)).join('')||`<p class="mut" style="margin:0">${esc(tr('noMine'))}</p>`;
+ $('mine').hidden=!(gf==='all'||gf==='mine');
+}
+
+/* Map */
+const vp=$('vp'),stage=$('stage'),img=$('mapImg'),pinsEl=$('pins');
+let W=0,H=0,sc=1,tx=0,ty=0,fit=1,needFit=false,adding=false,mapURL=null,selId=null,edit=null;
+const vsz=()=>[vp.clientWidth,vp.clientHeight];
+function apply(){stage.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`;stage.style.setProperty('--inv',(1/sc).toFixed(5));stage.classList.toggle('labels',sc>fit*2.2)}
+function doFit(){const [w,h]=vsz();if(!W||!w||!h){needFit=!!W;return}needFit=false;fit=Math.min(w/W,h/H);sc=fit;tx=(w-W*sc)/2;ty=(h-H*sc)/2;apply()}
+function clampPan(){const [w,h]=vsz(),m=60;tx=Math.min(w-m,Math.max(m-W*sc,tx));ty=Math.min(h-m,Math.max(m-H*sc,ty))}
+function zoomAt(f,px,py){if(!W)return;const ns=Math.min(Math.max(fit*.8,sc*f),Math.max(fit*12,1.5)),k=ns/sc;tx=px-(px-tx)*k;ty=py-(py-ty)*k;sc=ns;clampPan();apply()}
+function zoomCenter(f){const [w,h]=vsz();zoomAt(f,w/2,h/2)}
+function animateTo(ns,ntx,nty){
+ if(rm.matches){sc=ns;tx=ntx;ty=nty;clampPan();apply();return}
+ const s0=sc,x0=tx,y0=ty,t0=performance.now();
+ const step=t=>{const k=Math.min(1,(t-t0)/320),e=1-Math.pow(1-k,3);sc=s0+(ns-s0)*e;tx=x0+(ntx-x0)*e;ty=y0+(nty-y0)*e;apply();if(k<1)requestAnimationFrame(step);else{clampPan();apply()}};
+ requestAnimationFrame(step);
+}
+function centerOn(p){if(!W)return;const [w,h]=vsz();if(!w)return;const ns=Math.max(sc,fit*3);animateTo(ns,w/2-p.x*W*ns,h/2-p.y*H*ns)}
+const vpObserver=new ResizeObserver(()=>{
+ if(!W)return; const [w,h]=vsz(); if(!w||!h)return;
+ if(needFit){doFit();return}
+ const atFit=Math.abs(sc-fit)<1e-9; fit=Math.min(w/W,h/H);
+ if(atFit)doFit();else{clampPan();apply()}
+});
+vpObserver.observe(vp);
+
+const pts=new Map();let moved=false,downPin=null,sx=0,sy=0,lastTap=0;
+vp.addEventListener('pointerdown',e=>{
+ if(!W||e.button>0)return;
+ downPin=pts.size?null:e.target.closest('.pin');
+ try{vp.setPointerCapture(e.pointerId)}catch(_){}
+ pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(pts.size===1){moved=false;sx=e.clientX;sy=e.clientY}else moved=true;
+});
+vp.addEventListener('pointermove',e=>{
+ const p=pts.get(e.pointerId); if(!p)return;
+ const r=vp.getBoundingClientRect();
+ if(pts.size===1){
+  if(!moved&&Math.hypot(e.clientX-sx,e.clientY-sy)>6)moved=true;
+  if(moved){tx+=e.clientX-p.x;ty+=e.clientY-p.y;clampPan();apply()}
+  p.x=e.clientX;p.y=e.clientY;
+ }else{
+  const [a,b]=[...pts.values()];
+  const od=Math.hypot(a.x-b.x,a.y-b.y),omx=(a.x+b.x)/2,omy=(a.y+b.y)/2;
+  p.x=e.clientX;p.y=e.clientY;
+  const nd=Math.hypot(a.x-b.x,a.y-b.y),nmx=(a.x+b.x)/2,nmy=(a.y+b.y)/2;
+  tx+=nmx-omx;ty+=nmy-omy;
+  if(od>0)zoomAt(nd/od,nmx-r.left,nmy-r.top);else apply();
+ }
+});
+function pointerEnd(e){
+ if(!pts.has(e.pointerId))return;
+ pts.delete(e.pointerId); if(pts.size)return;
+ const pin=downPin; downPin=null;
+ if(moved||e.type==='pointercancel')return;
+ const r=vp.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;
+ if(pin){openPin(pin.dataset.id);return}
+ if(adding){dropPin(px,py);return}
+ const now=Date.now(); if(now-lastTap<320){zoomAt(2,px,py);lastTap=0}else lastTap=now;
+}
+vp.addEventListener('pointerup',pointerEnd);
+vp.addEventListener('pointercancel',pointerEnd);
+vp.addEventListener('wheel',e=>{if(!W)return;e.preventDefault();const r=vp.getBoundingClientRect();zoomAt(Math.exp(-e.deltaY*(e.deltaMode?0.05:0.0015)),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+vp.addEventListener('keydown',e=>{
+ if(!W)return;
+ const mv={ArrowLeft:[40,0],ArrowRight:[-40,0],ArrowUp:[0,40],ArrowDown:[0,-40]}[e.key];
+ if(mv){e.preventDefault();tx+=mv[0];ty+=mv[1];clampPan();apply()}
+ else if(e.key==='+'||e.key==='='){e.preventDefault();zoomCenter(1.25)}
+ else if(e.key==='-'){e.preventDefault();zoomCenter(.8)}
+});
+$('zIn').onclick=()=>zoomCenter(1.5);
+$('zOut').onclick=()=>zoomCenter(1/1.5);
+$('zFit').onclick=()=>doFit();
+
+function setAdding(v){adding=v&&!!W;$('addBtn').classList.toggle('on',adding);$('addBtn').setAttribute('aria-pressed',adding);vp.classList.toggle('adding',adding);$('addHint').hidden=!adding}
+$('addBtn').onclick=()=>{if(!W){$('mapFile').click();return}setAdding(!adding)};
+
+function renderPins(){
+ const hid=new Set(S.hide);
+ $('catChips').innerHTML=PC.map(c=>{const on=!hid.has(c.k);return `<button class="chip${on?' on':''}" data-hc="${c.k}" aria-pressed="${on}"><span class="dotc" style="--c:${c.col}"></span>${c.n}</button>`}).join('')+`<button class="chip${S.hideDone?' on':''}" data-hd="1" aria-pressed="${S.hideDone}">Hide done</button>`;
+ const vis=S.pins.filter(p=>!hid.has(p.c)&&!(S.hideDone&&p.d));
+ pinsEl.innerHTML=W?vis.map(p=>{const c=PCB[p.c]||PC[0];return `<div class="pin${p.d?' done':''}${p.id===selId?' sel':''}" data-id="${p.id}" style="left:${(p.x*W).toFixed(1)}px;top:${(p.y*H).toFixed(1)}px;--c:${c.col}"><i></i><b>${esc(c.l)}</b><em>${esc(p.t)}</em>${p.d?'<svg class="pk" viewBox="0 0 100 64"><use href="#lips"/></svg>':''}</div>`}).join(''):'';
+ const done=S.pins.filter(p=>p.d).length;
+ pinText=S.pins.length?`${S.pins.length} pin${S.pins.length>1?'s':''} · ${done} done`:tr('noPins');
+ updMapSub();
+ const q=$('pinQ').value.trim().toLowerCase();
+ const rows=S.pins.filter(p=>!q||(p.t+' '+p.n+' '+(PCB[p.c]?.n||'')).toLowerCase().includes(q)).sort((a,b)=>(a.d-b.d)||a.t.localeCompare(b.t));
+ $('pinList').innerHTML=rows.length?rows.map(p=>{const c=PCB[p.c]||PC[0];return `<div class="prow"><span class="dotc" style="--c:${c.col}"></span><div class="tl"><b>${esc(p.t)}</b><small>${c.n}${p.n?' · '+esc(p.n):''}</small></div>${p.d?'<svg class="pk" viewBox="0 0 100 64" role="img" aria-label="Done"><use href="#lips"/></svg>':''}<button class="btn" data-show="${p.id}" data-f="show-${p.id}"${W?'':' disabled'}>Show</button><button class="btn" data-edit="${p.id}" data-f="edit-${p.id}">Edit</button></div>`}).join(''):(S.pins.length?'<p class="mut" style="margin:0">No pins match that.</p>':'');
+ $('loadTxt').textContent=W?'Replace map':'Load map';
+}
+/* Fan map: Gamer Guides offers this embed for other sites. Claude's preview blocks outside frames, GitHub Pages doesn't. */
+const EMBED='https://www.gamerguides.com/grand-theft-auto-vi/maps/state-of-leonida/embed';
+const canEmbed=!/(claude|anthropic)/i.test(location.hostname);
+let pinText='';
+function updMapSub(){$('mapSub').textContent=S.mapMode==='fan'?tr('fanSub'):pinText}
+function renderFan(){
+ const box=$('fanFrame'); if(box.dataset.done)return; box.dataset.done='1';
+ box.innerHTML=canEmbed
+  ?`<iframe src="${EMBED}" title="State of Leonida - Grand Theft Auto VI Interactive Map by Gamer Guides" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`
+  :`<div class="fanmsg"><h3 data-c="fanBlockedH">${esc(tr('fanBlockedH'))}</h3><p class="mut" style="margin:0">Fan maps live on other sites, and this preview won’t show other sites inside it. On the GitHub Pages version the full interactive map loads right here. Until then, open any of the maps below.</p></div>`;
+}
+function setMode(m){
+ S.mapMode=m==='mine'?'mine':'fan'; save();
+ const fan=S.mapMode==='fan';
+ $('fanBox').hidden=!fan; $('mineBox').hidden=fan;
+ $('mFan').setAttribute('aria-pressed',fan); $('mMine').setAttribute('aria-pressed',!fan);
+ if(fan){renderFan();setAdding(false)}
+ updMapSub();
+}
+$('mFan').onclick=()=>setMode('fan');
+$('mMine').onclick=()=>setMode('mine');
+function drawPinCats(){$('pCats').innerHTML=PC.map(c=>`<button type="button" class="chip${edit.c===c.k?' on':''}" data-pc="${c.k}" aria-pressed="${edit.c===c.k}"><span class="dotc" style="--c:${c.col}"></span>${c.n}</button>`).join('')}
+let delArm=false,delT;
+function fillPin(p){$('pinH').textContent=p?'Edit pin':'New pin';$('pName').value=p?p.t:'';$('pNote').value=p?p.n:'';$('pDone').checked=!!(p&&p.d);$('pDel').hidden=!p;$('pDel').textContent='Delete';delArm=false;drawPinCats()}
+function dropPin(px,py){const x=(px-tx)/sc/W,y=(py-ty)/sc/H;if(x<0||x>1||y<0||y>1)return;edit={id:null,x,y,c:S.lastCat};fillPin(null);openOv('pinOv',$('pName'))}
+function openPin(id){const p=S.pins.find(q=>q.id===id);if(!p)return;selId=id;renderPins();edit={id,x:p.x,y:p.y,c:p.c};fillPin(p);openOv('pinOv',$('pName'))}
+$('pCats').addEventListener('click',e=>{const b=e.target.closest('[data-pc]');if(b&&edit){edit.c=b.dataset.pc;drawPinCats()}});
+$('pinForm').addEventListener('submit',e=>{
+ e.preventDefault(); if(!edit)return;
+ const t=$('pName').value.trim()||PCB[edit.c].n,n=$('pNote').value.trim(),d=$('pDone').checked,isNew=!edit.id;
+ commit(()=>{
+  S.lastCat=edit.c;
+  if(isNew)S.pins.push({id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),x:+edit.x.toFixed(5),y:+edit.y.toFixed(5),t,n,d,c:edit.c});
+  else{const p=S.pins.find(q=>q.id===edit.id);if(p)Object.assign(p,{t,n,d,c:edit.c})}
+ });
+ closeOv('pinOv'); if(isNew)toast(tr('pinSaved'),true);
+});
+$('pDel').onclick=()=>{
+ if(!edit||!edit.id)return;
+ if(!delArm){delArm=true;$('pDel').textContent='Tap again to nuke it';clearTimeout(delT);delT=setTimeout(()=>{delArm=false;$('pDel').textContent='Delete'},3000);return}
+ const id=edit.id; commit(()=>{S.pins=S.pins.filter(q=>q.id!==id)}); closeOv('pinOv');
+};
+$('catChips').addEventListener('click',e=>{
+ const b=e.target.closest('button'); if(!b)return;
+ if(b.dataset.hd)S.hideDone=!S.hideDone;
+ else{const k=b.dataset.hc;S.hide=S.hide.includes(k)?S.hide.filter(x=>x!==k):[...S.hide,k]}
+ save(); renderPins();
+});
+$('pinQ').addEventListener('input',renderPins);
+function showPin(id){
+ const p=S.pins.find(q=>q.id===id); if(!p||!W)return;
+ if(S.mapMode!=='mine')setMode('mine');
+ if(S.hide.includes(p.c)||(S.hideDone&&p.d)){S.hide=S.hide.filter(x=>x!==p.c);S.hideDone=false;save()}
+ selId=p.id; renderPins();
+ vp.scrollIntoView({behavior:rm.matches?'auto':'smooth',block:'center'});
+ setTimeout(()=>centerOn(p),80);
+}
+$('pinList').addEventListener('click',e=>{
+ const s=e.target.closest('[data-show]'),ed=e.target.closest('[data-edit]');
+ if(s)showPin(s.dataset.show);else if(ed)openPin(ed.dataset.edit);
+});
+
+/* Images, stored in this browser only */
+let dbp=null;
+function idb(){return dbp||(dbp=new Promise((res,rej)=>{try{const r=indexedDB.open('pats-gta6-helper',1);r.onupgradeneeded=()=>r.result.createObjectStore('img');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))}
+async function idbDo(mode,fn){const db=await idb();return new Promise((res,rej)=>{const t=db.transaction('img',mode);const q=fn(t.objectStore('img'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})}
+const idbPut=(k,v)=>idbDo('readwrite',s=>s.put(v,k));
+const idbGet=k=>idbDo('readonly',s=>s.get(k));
+const idbDel=k=>idbDo('readwrite',s=>s.delete(k));
+
+async function setMap(blob,persist){
+ if(mapURL)URL.revokeObjectURL(mapURL);
+ mapURL=URL.createObjectURL(blob);
+ await new Promise(res=>{img.onload=res;img.onerror=res;img.src=mapURL});
+ if(!img.naturalWidth){toast('That file didn’t load as a picture.');return false}
+ W=img.naturalWidth;H=img.naturalHeight;stage.style.width=W+'px';stage.style.height=H+'px';
+ vp.classList.add('has'); doFit(); renderPins();
+ if(persist){try{await idbPut('map',blob)}catch(_){toast('Map’s loaded, but this browser won’t keep it. Load it again next time.')}}
+ return true;
+}
+$('mapFile').addEventListener('change',async e=>{
+ const f=e.target.files&&e.target.files[0]; e.target.value=''; if(!f)return;
+ if(!$('setOv').hidden)closeOv('setOv');
+ show('map'); setMode('mine');
+ if(await setMap(f,true))toast(tr('mapLoaded'),true);
+});
+$('mapDel').onclick=async()=>{
+ try{await idbDel('map')}catch(_){}
+ if(mapURL)URL.revokeObjectURL(mapURL); mapURL=null;
+ img.removeAttribute('src'); W=H=0; vp.classList.remove('has'); setAdding(false); renderPins();
+};
+let coverURL=null;
+async function setCover(blob,persist){
+ if(coverURL)URL.revokeObjectURL(coverURL);
+ coverURL=URL.createObjectURL(blob);
+ $('cover').style.backgroundImage=`url("${coverURL}")`; document.body.classList.add('hascover');
+ if(persist){try{await idbPut('cover',blob)}catch(_){toast('Cover’s set, but this browser won’t keep it.')}}
+}
+$('coverFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(f)setCover(f,true)});
+$('coverDel').onclick=async()=>{try{await idbDel('cover')}catch(_){}if(coverURL)URL.revokeObjectURL(coverURL);coverURL=null;$('cover').style.backgroundImage='';document.body.classList.remove('hascover')};
+
+/* Overlays */
+let lastFocus=null;
+function openOv(id,focusEl){lastFocus=document.activeElement;const o=$(id);o.hidden=false;const f=focusEl||o.querySelector('button,input:not(.vhide),textarea');setTimeout(()=>{if(f)f.focus({preventScroll:true})},30)}
+function closeOv(id){
+ $(id).hidden=true;
+ if(id==='pinOv'){selId=null;edit=null;renderPins()}
+ if(lastFocus&&document.contains(lastFocus))lastFocus.focus({preventScroll:true});
+}
+document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-close]'))closeOv(o.id)}));
+addEventListener('keydown',e=>{
+ const open=[...document.querySelectorAll('.ov')].find(o=>!o.hidden); if(!open)return;
+ if(e.key==='Escape'){closeOv(open.id);return}
+ if(open.id!=='callOv')return;
+ if((e.key===' '||e.key==='Enter')&&e.target.closest('button'))return;
+ if(e.key==='ArrowRight'||e.key===' '||e.key==='Enter'){e.preventDefault();callStep(1)}
+ else if(e.key==='ArrowLeft'||e.key==='Backspace'){e.preventDefault();callStep(-1)}
+});
+$('callNext').onclick=()=>callStep(1);
+$('callBack').onclick=()=>callStep(-1);
+$('callReset').onclick=()=>{callI=0;drawCall()};
+$('callCode').addEventListener('click',()=>callStep(1));
+
+/* Cheat events */
+$('cheatList').addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]'); if(!b)return;
+ const id=b.closest('.cc').dataset.id,a=b.dataset.act;
+ if(a==='fav')commit(()=>{if(S.fav[id])delete S.fav[id];else S.fav[id]=1});
+ else if(a==='unl')commit(()=>{if(S.man[id])delete S.man[id];else S.man[id]=1});
+ else if(a==='big')openCall(id);
+});
+$('cChips').addEventListener('click',e=>{const b=e.target.closest('[data-cf]');if(!b)return;S.cf=b.dataset.cf;save();renderCheats()});
+$('cq').addEventListener('input',renderCheats);
+
+/* Hit list events */
+$('storyBtn').onclick=()=>commit(()=>{S.flag.story=!S.flag.story});
+$('taskList').addEventListener('click',e=>{
+ const b=e.target.closest('button'); if(!b)return;
+ if(b.dataset.inc){const id=b.dataset.inc,d=+b.dataset.d;commit(()=>{S.cnt[id]=Math.max(0,Math.min(9999,(S.cnt[id]|0)+d))})}
+ else if(b.dataset.flag){const id=b.dataset.flag;commit(()=>{S.flag[id]=!S.flag[id]})}
+ else if(b.dataset.all){const k=b.dataset.all+'.all';commit(()=>{S.flag[k]=!S.flag[k]})}
+ else if(b.dataset.goto){const id=b.dataset.goto;show('map');setTimeout(()=>showPin(id),60)}
+});
+$('taskList').addEventListener('change',e=>{
+ const i=e.target.closest('[data-n]'); if(!i)return;
+ const id=i.dataset.n,v=Math.max(0,Math.min(9999,parseInt(i.value,10)||0));
+ commit(()=>{S.cnt[id]=v});
+});
+
+/* Glitch events */
+let gArm=null,gT;
+$('gChips').addEventListener('click',e=>{const b=e.target.closest('[data-gf]');if(!b)return;S.gf=b.dataset.gf;save();renderGlitch()});
+$('gForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const t=$('gName').value.trim(); if(!t){$('gName').focus();return}
+ S.my.unshift({id:'g'+Date.now().toString(36),t,h:$('gHow').value.trim(),s:$('gStat').value});
+ save(); e.target.reset(); renderGlitch(); toast('Added. Science thanks you.');
+});
+$('myList').addEventListener('click',e=>{
+ const b=e.target.closest('[data-gdel]'); if(!b)return;
+ const id=b.dataset.gdel;
+ if(gArm!==id){gArm=id;b.textContent='Tap again to delete';clearTimeout(gT);gT=setTimeout(()=>{gArm=null;renderGlitch()},3000);return}
+ gArm=null; S.my=S.my.filter(g=>g.id!==id); save(); renderGlitch();
+});
+
+/* Settings */
+$('gearBtn').onclick=()=>{$('rawTog').checked=!!S.raw;$('bkMsg').textContent='';openOv('setOv')};
+$('rawTog').addEventListener('change',e=>{S.raw=e.target.checked;save();render()});
+$('bkCopy').onclick=async()=>{
+ const txt=JSON.stringify({app:'pats-gta6-helper',v:1,state:S});
+ try{await navigator.clipboard.writeText(txt);$('bkMsg').textContent=tr('bkCopied')}
+ catch(_){$('bkText').value=txt;$('bkText').select();$('bkMsg').textContent='Couldn’t copy automatically. The backup is in the box above, copy it by hand.'}
+};
+$('bkLoad').onclick=()=>{
+ try{
+  const o=JSON.parse($('bkText').value),st=o&&o.state?o.state:o;
+  if(!st||!Array.isArray(st.pins))throw new Error('bad');
+  commit(()=>{S=clean(st)});
+  $('bkText').value=''; $('bkMsg').textContent='Restored.'; show(S.tab);
+ }catch(_){$('bkMsg').textContent='That doesn’t look like a backup from this app.'}
+};
+let rArm=false,rT;
+$('resetBtn').onclick=()=>{
+ const b=$('resetBtn');
+ if(!rArm){rArm=true;b.textContent='Tap again to wipe everything';clearTimeout(rT);rT=setTimeout(()=>{rArm=false;b.textContent='Reset all progress'},3000);return}
+ rArm=false; b.textContent='Reset all progress';
+ const keep={raw:S.raw,tab:S.tab};
+ commit(()=>{S=clean(keep)}); toast(tr('wiped'));
+};
+document.querySelectorAll('label.btn[for]').forEach(l=>{
+ l.tabIndex=0; l.setAttribute('role','button');
+ l.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$(l.htmlFor).click()}});
+});
+
+/* Tabs */
+function show(t){
+ if(!TABS.includes(t))t='map';
+ const changed=S.tab!==t; S.tab=t; save();
+ document.querySelectorAll('.view').forEach(v=>{v.hidden=v.dataset.v!==t});
+ document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.t===t?'page':'false'));
+ if(location.hash.slice(1)!==t)location.hash=t;
+ if(changed)scrollTo(0,0);
+}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)show(b.dataset.t)});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS.includes(h)&&h!==S.tab)show(h)});
+
+/* Markdown export: hand over every row */
+addEventListener('claude:export',e=>{try{
+ e.detail.setRows('#cheatList',CHEATS.map(c=>({Cheat:c.n,Type:CN[c.c],Code:[...c.k].map(k=>AR[k]).join(' '),Effect:c.e,Unlock:c.u,Unlocked:unl(c.id)?'Yes':'No'})));
+ e.detail.setRows('#taskList',TASKS.map(t=>({Task:t.t,Progress:t.c?String(S.cnt[t.id]|0):(S.flag[t.id]?'Done':'Not yet'),Unlocks:t.m.map(m=>CBY[m[1]].n).join(', ')})));
+}catch(_){}});
+
+/* Boot */
+function start(d){
+ const l=load();
+ S=clean(l||(d&&d.state)||{});
+ if(!canSave)$('nosave').classList.add('show');
+ D=derive(); render(); setMode(S.mapMode);
+ const h=location.hash.slice(1); show(TABS.includes(h)?h:S.tab);
+ idbGet('map').then(b=>{if(b)setMap(b,false)}).catch(()=>{});
+ idbGet('cover').then(b=>{if(b)setCover(b,false)}).catch(()=>{});
+}
+const hot=window.claude&&window.claude.hot;
+try{if(hot&&hot.snapshot)hot.snapshot(()=>({state:S}))}catch(_){}
+if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data?hot.data:{});
+}
+</script>
+</body>
+</html>
